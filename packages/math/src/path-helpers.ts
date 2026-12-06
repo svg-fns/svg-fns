@@ -16,7 +16,7 @@ import { DEG_TO_RAD, RAD_TO_DEG } from "@svg-fns/utils";
  * @param cy The y-coordinate of the polar coordinate system's origin.
  * @param radius The radius (distance from the origin).
  * @param angle The angle **in degree**.
- * @returns The corresponding Cartesian point { x, y }.
+ * @returns The corresponding Cartesian point `{ x, y }`.
  */
 export const polarToCartesian = (
   cx: number,
@@ -34,7 +34,7 @@ export const polarToCartesian = (
  * @param cx The x-coordinate of the polar coordinate system's origin.
  * @param cy The y-coordinate of the polar coordinate system's origin.
  * @param p The Cartesian point { x, y } to convert.
- * @returns The polar coordinates { r, angle }, where angle is in degrees
+ * @returns The polar coordinates `{ r, angle }`, where angle is in degrees
  * in the range `[-PI, PI]`.
  */
 export const cartesianToPolar = (
