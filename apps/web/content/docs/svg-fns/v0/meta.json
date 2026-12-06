@@ -1,0 +1,4 @@
+{
+  "title": "Version 0.1.2",
+  "description": "Lightweight, tree-shakeable utilities for working with SVGs. Modular design inspired by date-fns — import only what you need."
+}

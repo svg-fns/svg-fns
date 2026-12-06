@@ -1,0 +1,32 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / getSvgAspectRatio
+
+# Function: getSvgAspectRatio()
+
+> **getSvgAspectRatio**(`svg`): `number`
+
+Defined in: [packages/info/src/client.ts:59](https://github.com/svg-fns/svg-fns/blob/main/packages/info/src/client.ts#L59)
+
+Get the aspect ratio (`width ÷ height`) of an SVG element.
+
+- Uses `getSvgDimensions` internally.
+- Returns `Infinity` if height is `0`.
+
+## Parameters
+
+### svg
+
+`SVGSVGElement`
+
+## Returns
+
+`number`
+
+## Example
+
+```ts
+const ratio = getSvgAspectRatio(svgElement); // e.g. 1.777...
+```

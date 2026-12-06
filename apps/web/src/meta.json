@@ -1,0 +1,8 @@
+{
+  "name": "SVG Fns",
+  "githubUrl": "https://github.com/svg-fns/svg-fns",
+  "author": "Mayank Kumar Chaudhari",
+  "license": "MPL-2.0",
+  "year": 2026,
+  "defaultPkgDir": "svg-fns"
+}

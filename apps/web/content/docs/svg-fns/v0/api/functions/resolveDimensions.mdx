@@ -1,0 +1,57 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / resolveDimensions
+
+# Function: resolveDimensions()
+
+> **resolveDimensions**(`options`, `imgDims`): `object`
+
+Defined in: [packages/utils/src/geometry.ts:12](https://github.com/svg-fns/svg-fns/blob/main/packages/utils/src/geometry.ts#L12)
+
+Resolve final width and height for SVG/image conversion.
+
+- If both width and height are provided → use them
+- If both missing → fallback to intrinsic dimensions
+- If only one is defined → compute the other to preserve aspect ratio
+
+## Parameters
+
+### options
+
+Conversion options \{ width?, height? \}
+
+#### height?
+
+`number`
+
+#### width?
+
+`number`
+
+### imgDims
+
+Intrinsic dimensions \{ width, height \}
+
+#### height
+
+`number`
+
+#### width
+
+`number`
+
+## Returns
+
+`object`
+
+Object with `{ width, height }` rounded
+
+### height
+
+> **height**: `number`
+
+### width
+
+> **width**: `number`

@@ -1,0 +1,36 @@
+[**@svg-fns/io**](../index.mdx)
+
+***
+
+[@svg-fns/io](../index.mdx) / unsafeParseSvg
+
+# Function: unsafeParseSvg()
+
+> **unsafeParseSvg**(`svgString`, `config`): `SVGSVGElement`
+
+Defined in: [packages/io/src/client.ts:32](https://github.com/svg-fns/svg-fns/blob/main/packages/io/src/client.ts#L32)
+
+Parses an SVG string into an `SVGSVGElement` using an *unsafe* but faster DOM method.
+
+## Parameters
+
+### svgString
+
+`string`
+
+### config
+
+`Pick`\<[`IOConfig`](../interfaces/IOConfig.mdx), `"removeScripts"` \| `"removeEventHandlers"` \| `"removeForeignObject"`\>
+
+## Returns
+
+`SVGSVGElement`
+
+## Remarks
+
+- Parsing itself does **not** execute scripts or handlers, since the element
+  is never mounted to the live DOM during this step.
+- ⚠️ Security risk arises if the returned element is later attached to the DOM:
+  embedded scripts, event handlers, or external references could execute.
+- Implementation detail: uses a temporary `<div>` to convert raw SVG markup.
+- Recommended only for trusted or pre-sanitized SVG sources.

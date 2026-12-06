@@ -1,0 +1,4 @@
+{
+  "title": "Version 0.0.0",
+  "description": "Core SVG math utilities: 2D affine transforms, geometry helpers, and path helpers for high-quality SVG manipulation."
+}

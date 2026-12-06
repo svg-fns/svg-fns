@@ -1,0 +1,63 @@
+[**@svg-fns/math**](../index.mdx)
+
+***
+
+[@svg-fns/math](../index.mdx) / decomposeMatrix
+
+# Function: decomposeMatrix()
+
+> **decomposeMatrix**(`m`): `object`
+
+Defined in: [transform.ts:144](https://github.com/svg-fns/svg-fns/blob/main/packages/math/src/transform.ts#L144)
+
+Decomposes a 2D affine matrix into its constituent transformations.
+This implementation extracts translation, scaling, rotation, and x-axis skew.
+
+Note: Decomposition is not always unique (e.g., a scale of -1 can be a rotation).
+This function returns one valid, standard interpretation. It does not extract skewY.
+
+## Parameters
+
+### m
+
+`Matrix`
+
+The matrix to decompose.
+
+## Returns
+
+`object`
+
+An object containing `translate`, `rotate` (degrees), `scale`, and `skewX` (degrees).
+
+### rotate
+
+> **rotate**: `number`
+
+### scale
+
+> **scale**: `object`
+
+#### scale.x
+
+> **x**: `number` = `scaleX`
+
+#### scale.y
+
+> **y**: `number` = `scaleY`
+
+### skewX
+
+> **skewX**: `number`
+
+### translate
+
+> **translate**: `object`
+
+#### translate.x
+
+> **x**: `number` = `e`
+
+#### translate.y
+
+> **y**: `number` = `f`

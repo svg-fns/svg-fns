@@ -1,0 +1,43 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / slope
+
+# Function: slope()
+
+> **slope**(`a`, `b`, `tolerance?`): `number`
+
+Defined in: [packages/math/src/geometry.ts:46](https://github.com/svg-fns/svg-fns/blob/main/packages/math/src/geometry.ts#L46)
+
+Calculates the slope (m) of the line equation between two points.
+
+- Returns `Infinity` for vertical lines.
+- Returns `NaN` if the points are identical (as the slope is undefined).
+
+## Parameters
+
+### a
+
+[`Point`](../type-aliases/Point.mdx)
+
+The first point.
+
+### b
+
+[`Point`](../type-aliases/Point.mdx)
+
+The second point.
+
+### tolerance?
+
+`number` = `1e-9`
+
+The tolerance for checking if the line is vertical.
+See [almostEqualNumbers](almostEqualNumbers.mdx).
+
+## Returns
+
+`number`
+
+The slope of the line.

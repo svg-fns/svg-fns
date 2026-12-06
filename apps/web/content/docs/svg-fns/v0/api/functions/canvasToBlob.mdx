@@ -1,0 +1,39 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / canvasToBlob
+
+# Function: canvasToBlob()
+
+> **canvasToBlob**(`canvas`, `mimeType`, `quality?`): `Promise`\<`Blob`\>
+
+Defined in: [packages/utils/src/browser.ts:24](https://github.com/svg-fns/svg-fns/blob/main/packages/utils/src/browser.ts#L24)
+
+Convert a canvas to a Blob (supports OffscreenCanvas and HTMLCanvasElement).
+
+## Parameters
+
+### canvas
+
+`OffscreenCanvas` \| `HTMLCanvasElement`
+
+Canvas instance
+
+### mimeType
+
+`string` \| `undefined`
+
+MIME type (e.g. "image/png")
+
+### quality?
+
+`number` = `0.92`
+
+0–1 quality for lossy formats
+
+## Returns
+
+`Promise`\<`Blob`\>
+
+A Promise resolving to a Blob

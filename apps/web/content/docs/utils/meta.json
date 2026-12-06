@@ -1,0 +1,12 @@
+{
+  "title": "@svg-fns/utils",
+  "description": "Shared low-level utility helpers for DOM, string parsing, numeric validation, and safe SVG runtime checks used internally across svg-fns packages.",
+  "tagLine": "Shared low-level utility helpers for DOM, string parsing, numeric validation, and safe SVG runtime checks used internally across svg-fns packages.",
+  "lastModified": "2026-12-06T23:27:59.655Z",
+  "version": "2.0.0",
+  "root": true,
+  "icon": "FileCode",
+  "pages": [
+    "v2"
+  ]
+}

@@ -1,0 +1,61 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / arcPath
+
+# Function: arcPath()
+
+> **arcPath**(`cx`, `cy`, `r`, `startAngle`, `endAngle`, `sweepFlag?`): `string`
+
+Defined in: [packages/math/src/path-helpers.ts:70](https://github.com/svg-fns/svg-fns/blob/main/packages/math/src/path-helpers.ts#L70)
+
+Generates an SVG elliptical arc command string (`A` command).
+
+This function correctly calculates the `large-arc-flag` and allows
+control over the `sweep-flag`.
+
+## Parameters
+
+### cx
+
+`number`
+
+The center x-coordinate of the ellipse.
+
+### cy
+
+`number`
+
+The center y-coordinate of the ellipse.
+
+### r
+
+`number`
+
+The radius of the arc (assumes a circle, rx=ry=r).
+
+### startAngle
+
+`number`
+
+### endAngle
+
+`number`
+
+### sweepFlag?
+
+`0` \| `1` = `1`
+
+The direction to draw the arc. `0` for counter-clockwise
+(negative angle direction), `1` for clockwise (positive angle direction).
+
+## Returns
+
+`string`
+
+A string for use in an SVG path's `d` attribute, e.g., "M x1 y1 A r r ...".
+
+## See
+
+[https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d#elliptical\_arc\_curve](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d#elliptical_arc_curve)

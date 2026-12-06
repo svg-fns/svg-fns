@@ -1,0 +1,18 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / Fit
+
+# Type Alias: Fit
+
+> **Fit** = `"cover"` \| `"contain"` \| `"fill"` \| `"inside"` \| `"outside"`
+
+Defined in: [packages/svg2img/src/types.ts:20](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L20)
+
+Strategies for fitting SVG into target dimensions.
+- **cover**   → Fill box completely, cropping overflow.
+- **contain** → Fit entirely inside, may letterbox.
+- **fill**    → Stretch to match box exactly (ignore aspect ratio).
+- **inside**  → Like contain, but never upscale.
+- **outside** → Like cover, but never downscale.
