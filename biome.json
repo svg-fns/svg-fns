@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -13,7 +13,11 @@
       "!.next",
       "!dist",
       "!build",
-      "!coverage"
+      "!coverage",
+      "!apps/web/content/docs",
+      "!docs",
+      "!**/*.scss",
+      "!.forge-meta.json"
     ]
   },
   "formatter": {
@@ -24,9 +28,12 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "suspicious": {
         "noUnknownAtRules": "off"
+      },
+      "complexity": {
+        "useLiteralKeys": "off"
       }
     },
     "domains": {
@@ -35,6 +42,21 @@
       "tailwind": "recommended"
     }
   },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/docs/meta.json"],
+      "json": {
+        "parser": {
+          "allowComments": true
+        }
+      }
+    }
+  ],
   "assist": {
     "actions": {
       "source": {
