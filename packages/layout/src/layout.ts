@@ -146,7 +146,7 @@ export const updateDimensions = (
  * system by applying the element's `CTM` (current transformation matrix).
  *
  * @param el - Any SVGGraphicsElement (e.g., <path>, <text>, <rect>, <g>, <image>, …)
- * @returns The transformed bounding box as { x, y, width, height }
+ * @returns The transformed bounding box as `{ x, y, width, height }`
  *
  * @example
  * ```ts
