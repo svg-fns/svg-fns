@@ -1,6 +1,6 @@
 {
   "name": "@svg-fns/io",
-  "author": "Mayank Kumar Chaudhari (https:/mayank-chaudhari.vercel.app)",
+  "author": "Mayank Kumar Chaudhari (https://mayank-chaudhari.vercel.app)",
   "private": false,
   "version": "1.0.1",
   "description": "Simple and fast utilities to parse, serialize, and load SVG strings and elements. Optimized for both browser and Node.js environments.",
@@ -8,7 +8,11 @@
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
-  "repository": "github:svg-fns/svg-fns",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/svg-fns/svg-fns",
+    "directory": "packages/io"
+  },
   "bugs": "https://github.com/svg-fns/svg-fns/issues",
   "homepage": "https://github.com/svg-fns/svg-fns/tree/main/packages/io/#readme",
   "sideEffects": false,
@@ -51,16 +55,16 @@
     }
   },
   "scripts": {
-    "build": "tsup && gzip -c dist/index.js | wc -c",
+    "build": "tsup",
     "clean": "rm -rf dist",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^26.1.1",
-    "@xmldom/xmldom": "^0.9.10",
+    "@types/node": "^26.6.11",
+    "@xmldom/xmldom": "^0.9.12",
     "esbuild-plugin-rdi": "^0.0.0",
-    "tsup": "^8.5.1",
+    "tsup": "^9.0.0",
     "typescript": "^7.0.2"
   },
   "funding": [
@@ -70,7 +74,7 @@
     },
     {
       "type": "github",
-      "url": "https:/github.com/sponsors/mayank1513"
+      "url": "https://github.com/sponsors/mayank1513"
     }
   ],
   "keywords": [
@@ -106,5 +110,9 @@
     "@xmldom/xmldom": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
