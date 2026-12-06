@@ -1,0 +1,33 @@
+{
+  "name": "{{scopedKebab name}}",
+  "version": "0.0.0",
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "devDependencies": {
+    "@tool/tsconfig": "workspace:*",
+    "tsup": "^8.0.0",
+    "typescript": "catalog:"
+  },
+  "forge": {
+    "aliases": [],
+    "icon": "Component",
+    "description": ""
+  }
+}

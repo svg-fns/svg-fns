@@ -1,0 +1,74 @@
+{
+  "name": "{{scopedKebab name}}",
+  "author": "Mayank Kumar Chaudhari <https://mayankchaudhari.com>",
+  "private": false,
+  "version": "0.0.0",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "description": "{{description}}",
+  "license": "{{license}}",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/{{owner}}/{{repo}}",
+    "directory": "packages/{{kebabCase pkgDir}}"
+  },
+  "bugs": "https://github.com/{{owner}}/{{repo}}/issues",
+  "homepage": "https://github.com/{{owner}}/{{repo}}/blob/main/packages/{{kebabCase pkgDir}}/README.md",
+  "sideEffects": false,
+  "files": [
+    "dist/**"
+  ],
+  "bin": {
+    "cli": "./dist/cli.mjs"{{#if scope}},
+    "{{kebabCase scope}}": "./dist/cli.mjs"{{/if}}{{#if hasCustomFileName}},
+    "{{kebabCase fileName}}": "./dist/cli.mjs"{{/if}}
+  },
+  "scripts": {
+    "build": "tsup && gzip -c dist/index.js | wc -c",
+    "clean": "rm -rf dist",
+    "dev": "tsup --watch"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "tsup": "latest",
+    "typescript": "latest",
+    "@turboforge/cli-kit": "latest"
+  },
+  "forge": {
+    "aliases": [],
+    "icon": "Terminal",
+    "description": ""
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/{{owner}}"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/mayank1513"
+    }
+  ],
+  "keywords": [
+    "{{name}}",
+    "turboforge"
+  ]
+}
