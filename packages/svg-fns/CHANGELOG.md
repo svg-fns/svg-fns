@@ -26,12 +26,10 @@
 ### Minor Changes
 
 - 8e21180: Add two new packages to the svg-fns ecosystem:
-
   - **@svg-fns/layout** — helpers for positioning, bounding boxes, alignment, and padding.
   - **@svg-fns/types** — shared TypeScript types (Rect, Point, Matrix, Padding) for consistent geometry definitions.
 
 - 80d313a: Added core math utilities for SVG:
-
   - 2D affine transform helpers (`composeMatrices`, `applyMatrixToPoint`, `decomposeMatrix`, etc.)
   - Geometry helpers (`distance`, `midpoint`, `slope`, `rotatePoint`, `almostEqual`)
   - Path helpers (`polarToCartesian`, `cartesianToPolar`, `arcPath`)

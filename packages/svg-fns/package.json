@@ -1,6 +1,6 @@
 {
   "name": "svg-fns",
-  "author": "Mayank Kumar Chaudhari (https:/mayank-chaudhari.vercel.app)",
+  "author": "Mayank Kumar Chaudhari (https://mayank-chaudhari.vercel.app)",
   "private": false,
   "version": "0.1.2",
   "description": "Lightweight, tree-shakeable utilities for working with SVGs. Modular design inspired by date-fns — import only what you need.",
@@ -8,7 +8,11 @@
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
-  "repository": "github:svg-fns/svg-fns",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/svg-fns/svg-fns",
+    "directory": "packages/svg-fns"
+  },
   "bugs": "https://github.com/svg-fns/svg-fns/issues",
   "homepage": "https://github.com/svg-fns/svg-fns/#readme",
   "sideEffects": false,
@@ -33,19 +37,19 @@
     }
   },
   "scripts": {
-    "build": "tsup && gzip -c dist/index.js | wc -c",
+    "build": "tsup",
     "clean": "rm -rf dist",
-    "dev": "tsup --watch && tsc -p tsconfig-build.json -w",
+    "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "@types/node": "^26.1.1",
-    "@xmldom/xmldom": "^0.9.10",
+    "@types/node": "^26.6.11",
+    "@xmldom/xmldom": "^0.9.12",
     "esbuild-plugin-rdi": "^0.0.0",
-    "sharp": "^0.35.3",
-    "tsup": "^8.5.1",
+    "sharp": "^0.35.6",
+    "tsup": "^9.0.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {
@@ -64,7 +68,7 @@
     },
     {
       "type": "github",
-      "url": "https:/github.com/sponsors/mayank1513"
+      "url": "https://github.com/sponsors/mayank1513"
     }
   ],
   "keywords": [
@@ -113,5 +117,9 @@
     "sharp": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
