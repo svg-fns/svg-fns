@@ -42,7 +42,7 @@ describe("utils", () => {
     });
 
     it("handles all supported formats", () => {
-      const formats = ["png", "jpeg", "jpg", "webp", "avif", "svg"];
+      const formats = ["png", "jpeg", "jpg", "webp", "avif", "svg"] as const;
       for (const format of formats) {
         const opts = parseOptions(format);
         expect(opts.format).toBe(format);
@@ -50,7 +50,7 @@ describe("utils", () => {
     });
 
     it("handles all fit modes", () => {
-      const fits = ["cover", "contain", "fill", "inside", "outside"];
+      const fits = ["cover", "contain", "fill", "inside", "outside"] as const;
       for (const fit of fits) {
         const opts = parseOptions(fit);
         expect(opts.fit).toBe(fit);
@@ -69,7 +69,7 @@ describe("utils", () => {
     });
 
     it("treats unknown strings as fit mode", () => {
-      const opts = parseOptions("unknown");
+      const opts = parseOptions("unknown" as never);
       expect(opts.fit).toBe("unknown");
     });
 
