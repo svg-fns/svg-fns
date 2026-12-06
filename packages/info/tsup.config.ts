@@ -5,9 +5,9 @@ export default defineConfig(
   (options: Options) =>
     ({
       format: ["cjs", "esm"],
-      target: "es2019",
+      target: "es2022",
       tsconfig: "../../tsconfig.build.json",
-      dts: true,
+      dts: !process.env["VERCEL"] && !process.env["NO_DTS"],
       entry: ["./src/index.ts", "./src/server.ts"],
       sourcemap: false,
       clean: !options.watch,

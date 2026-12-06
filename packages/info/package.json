@@ -1,6 +1,6 @@
 {
   "name": "@svg-fns/info",
-  "author": "Mayank Kumar Chaudhari (https:/mayank-chaudhari.vercel.app)",
+  "author": "Mayank Kumar Chaudhari (https://mayank-chaudhari.vercel.app)",
   "private": false,
   "version": "1.0.0",
   "description": "Lightweight, tree-shakeable utilities to extract structured information (dimensions, aspect ratio, bounding boxes, colors) from SVG elements. Works in both browser and Node.js.",
@@ -8,7 +8,11 @@
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
-  "repository": "github:svg-fns/svg-fns",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/svg-fns/svg-fns",
+    "directory": "packages/info"
+  },
   "bugs": "https://github.com/svg-fns/svg-fns/issues",
   "homepage": "https://github.com/svg-fns/svg-fns/tree/main/packages/info/#readme",
   "sideEffects": false,
@@ -51,7 +55,7 @@
     }
   },
   "scripts": {
-    "build": "tsup && gzip -c dist/index.js | wc -c",
+    "build": "tsup",
     "clean": "rm -rf dist",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit"
@@ -59,9 +63,9 @@
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "@svg-fns/utils": "workspace:^",
-    "@types/node": "^26.1.1",
+    "@types/node": "^26.6.11",
     "esbuild-plugin-rdi": "^0.0.0",
-    "tsup": "^8.5.1",
+    "tsup": "^9.0.0",
     "typescript": "^7.0.2"
   },
   "funding": [
@@ -71,7 +75,7 @@
     },
     {
       "type": "github",
-      "url": "https:/github.com/sponsors/mayank1513"
+      "url": "https://github.com/sponsors/mayank1513"
     }
   ],
   "keywords": [
@@ -106,5 +110,9 @@
     "@resvg/resvg-js": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

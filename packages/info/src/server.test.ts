@@ -1,10 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  getSvgBBox,
-  getSvgBBoxApproximation,
-  getSvgColors,
-  getSvgColorsNode,
-} from "./server";
+import { getSvgBBox, getSvgColors, getSvgColorsNode } from "./server";
 
 describe("@svg-fns/info", () => {
   let svg: SVGSVGElement;
@@ -32,9 +27,9 @@ describe("@svg-fns/info", () => {
 
   // --- Colors ---
   it("ignores fill='none' and stroke='none'", () => {
-    const rect = svg.querySelector("rect")!;
-    rect.setAttribute("fill", "none");
-    rect.setAttribute("stroke", "none");
+    const rect = svg.querySelector("rect");
+    rect?.setAttribute("fill", "none");
+    rect?.setAttribute("stroke", "none");
     const { fills, strokes, colors } = getSvgColors(svg);
     expect(fills).not.toContain("none");
     expect(strokes).not.toContain("none");
