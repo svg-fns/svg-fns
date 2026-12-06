@@ -7,7 +7,7 @@
  *
  * @param options - Conversion options { width?, height? }
  * @param imgDims - Intrinsic dimensions { width, height }
- * @returns Object with { width, height } rounded
+ * @returns Object with `{ width, height }` rounded
  */
 export const resolveDimensions = (
   options: { width?: number; height?: number },

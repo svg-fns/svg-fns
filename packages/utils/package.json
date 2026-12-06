@@ -1,6 +1,6 @@
 {
   "name": "@svg-fns/utils",
-  "author": "Mayank Kumar Chaudhari (https:/mayank-chaudhari.vercel.app)",
+  "author": "Mayank Kumar Chaudhari (https://mayank-chaudhari.vercel.app)",
   "private": false,
   "version": "2.0.0",
   "description": "Shared low-level utility helpers for DOM, string parsing, numeric validation, and safe SVG runtime checks used internally across svg-fns packages.",
@@ -8,7 +8,11 @@
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
-  "repository": "github:svg-fns/svg-fns",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/svg-fns/svg-fns",
+    "directory": "packages/utils"
+  },
   "bugs": "https://github.com/svg-fns/svg-fns/issues",
   "homepage": "https://github.com/svg-fns/svg-fns/tree/main/packages/utils/#readme",
   "sideEffects": false,
@@ -51,15 +55,15 @@
     }
   },
   "scripts": {
-    "build": "tsup && gzip -c dist/index.js | wc -c",
+    "build": "tsup",
     "clean": "rm -rf dist",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^26.1.1",
+    "@types/node": "^26.6.11",
     "esbuild-plugin-rdi": "^0.0.0",
-    "tsup": "^8.5.1",
+    "tsup": "^9.0.0",
     "typescript": "^7.0.2"
   },
   "funding": [
@@ -69,7 +73,7 @@
     },
     {
       "type": "github",
-      "url": "https:/github.com/sponsors/mayank1513"
+      "url": "https://github.com/sponsors/mayank1513"
     }
   ],
   "keywords": [
@@ -83,5 +87,9 @@
     "Modern",
     "Seamless integration",
     "mayank1513"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }
