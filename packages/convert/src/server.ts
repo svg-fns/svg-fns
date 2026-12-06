@@ -1,15 +1,10 @@
 import {
-  Options,
-  SvgConversionResult,
+  type Options,
+  type SvgConversionResult,
   svgToBuffer,
   svgToDataUrl,
   svgToDataUrlServer,
 } from "@svg-fns/svg2img/server";
 
-export {
-  Options,
-  SvgConversionResult,
-  svgToBuffer,
-  svgToDataUrl,
-  svgToDataUrlServer,
-};
+export type { Options, SvgConversionResult };
+export { svgToBuffer, svgToDataUrl, svgToDataUrlServer };
