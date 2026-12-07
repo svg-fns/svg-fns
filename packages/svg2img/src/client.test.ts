@@ -140,4 +140,13 @@ describe("svgToDataUrl", () => {
     expect(res.height).toBe(1024);
     expect(res.blob).toBeInstanceOf(Blob);
   });
+
+  it("rejects non-positive or non-finite scale values", async () => {
+    await expect(
+      svgToBlob(SAMPLE_SVG, { format: "png", scale: 0 }),
+    ).rejects.toThrow(RangeError);
+    await expect(
+      svgToBlob(SAMPLE_SVG, { format: "png", scale: -2 }),
+    ).rejects.toThrow(RangeError);
+  });
 });

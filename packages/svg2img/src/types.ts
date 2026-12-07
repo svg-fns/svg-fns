@@ -55,6 +55,12 @@ export interface SvgConversionOptions {
   useWorker?: boolean;
 
   /**
+   * Timeout in milliseconds for Web Worker rasterization before falling back.
+   * @default 15000
+   */
+  workerTimeout?: number;
+
+  /**
    * Resizing mode:
    * - `"cover"`   → Fill box completely, crop overflow
    * - `"contain"` → Fit inside box, may letterbox
