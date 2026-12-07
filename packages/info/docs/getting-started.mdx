@@ -1,0 +1,24 @@
+---
+title: Getting Started
+description: Inspect SVG dimensions, aspect ratios, bounding boxes, and colors.
+---
+
+# `@svg-fns/info`
+
+`@svg-fns/info` extracts dimensions, aspect ratios, bounding boxes, and fill/stroke colors from SVG elements in both browsers and Node.js.
+
+## Installation
+
+```bash
+pnpm add @svg-fns/info
+```
+
+## Usage
+
+```ts
+import { getSvgAspectRatio, getSvgColors, getSvgDimensions } from "@svg-fns/info";
+
+const dims = getSvgDimensions(svgEl);
+const ratio = getSvgAspectRatio(svgEl);
+const { fills, strokes, colors } = getSvgColors(svgEl);
+```
