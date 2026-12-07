@@ -27,7 +27,7 @@ export const PackageGrid = async () => {
     const folders = fs.readdirSync(docsDir, { withFileTypes: true });
 
     for (const folder of folders) {
-      if (folder.isDirectory()) {
+      if (folder.isDirectory() && /^[a-zA-Z0-9_-]+$/.test(folder.name)) {
         const metaPath = path.join(docsDir, folder.name, "meta.json");
         if (fs.existsSync(metaPath)) {
           const content = fs.readFileSync(metaPath, "utf8");
@@ -72,10 +72,12 @@ export const PackageGrid = async () => {
               // biome-ignore lint/performance/noDynamicNamespaceImportAccess: required here
               (LucideIcons[IconName] as React.ElementType) || LucideIcons.Box;
 
+            const safeHref = `/docs/${encodeURIComponent(pkgId)}`;
+
             return (
               <Link
                 key={pkgId}
-                href={`/docs/${pkgId}`}
+                href={safeHref}
                 className="group block focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent rounded-xl"
               >
                 <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-md group-hover:-translate-y-1">
