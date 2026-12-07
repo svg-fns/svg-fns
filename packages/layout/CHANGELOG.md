@@ -1,5 +1,11 @@
 # @svg-fns/layout
 
+## 0.2.1
+
+### Patch Changes
+
+- [`2ef4e85`](https://github.com/svg-fns/svg-fns/commit/2ef4e859d10de2e1028e2b889e5225a68da3e133) Thanks [@mayank1513](https://github.com/mayank1513)! - Fix `getBBoxWithTransform` applying viewport CTM scaling/offset to root `<svg>` elements and resolve descendant element CTMs relative to the root `<svg>` user coordinate space.
+
 ## 0.2.0
 
 ### Minor Changes
