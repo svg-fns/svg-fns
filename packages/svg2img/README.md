@@ -137,6 +137,9 @@ interface SvgConversionOptions {
   scale?: number; // multiplier, default: 1
   background?: string; // e.g. "#fff"
   fit?: "cover" | "contain" | "fill" | "inside" | "outside";
+  maxCanvasDim?: number; // max px dimension, default: 4096
+  useWorker?: boolean; // OffscreenCanvas Web Worker with fallback, default: false
+  workerTimeout?: number; // ms before fallback, default: 15000
 }
 ```
 
@@ -144,6 +147,8 @@ interface SvgConversionOptions {
 - **`fit`** → how to resize (cover/crop vs contain/letterbox).
 - **`scale`** → for high-DPI rendering.
 - **`background`** → useful for JPEG (no alpha).
+- **`useWorker`** → attempt `OffscreenCanvas` + `createImageBitmap` worker rasterization first.
+- **`maxCanvasDim`** → clamp maximum pixel dimension to prevent canvas allocation failures.
 
 ---
 

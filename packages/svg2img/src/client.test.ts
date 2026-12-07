@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: test file */
-import { describe, expect, it } from "vitest";
-import { svgToBlob, svgToDataUrl } from "./client";
+import { describe, expect, it, vi } from "vitest";
+import { svgToBlob, svgToBlobWorkerLogic, svgToDataUrl } from "./client";
 
 const SAMPLE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50">
   <rect width="50" height="50" fill="red"/>
@@ -148,5 +148,66 @@ describe("svgToDataUrl", () => {
     await expect(
       svgToBlob(SAMPLE_SVG, { format: "png", scale: -2 }),
     ).rejects.toThrow(RangeError);
+  });
+
+  it("revokes object URL even when Image loading fails and handles null 2d context", async () => {
+    const revokeSpy = vi.spyOn(URL, "revokeObjectURL");
+    const OrigImage = globalThis.Image;
+    globalThis.Image = class {
+      onload: (() => void) | null = null;
+      onerror: ((err?: unknown) => void) | null = null;
+      set src(_val: string) {
+        setTimeout(() => this.onerror?.(new Error("decode failed")), 0);
+      }
+    } as unknown as typeof Image;
+
+    try {
+      await expect(svgToBlob(SAMPLE_SVG, { format: "png" })).rejects.toThrow();
+      expect(revokeSpy).toHaveBeenCalled();
+    } finally {
+      globalThis.Image = OrigImage;
+      revokeSpy.mockRestore();
+    }
+
+    const origGetContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = vi.fn(
+      () => null,
+    ) as unknown as typeof origGetContext;
+    try {
+      await expect(svgToBlob(SAMPLE_SVG, { format: "png" })).rejects.toThrow(
+        "Canvas context not available",
+      );
+    } finally {
+      HTMLCanvasElement.prototype.getContext = origGetContext;
+    }
+  });
+
+  it("closes ImageBitmap in svgToBlobWorkerLogic even when convertToBlob throws", async () => {
+    const closeSpy = vi.fn();
+    const origCreateImageBitmap = globalThis.createImageBitmap;
+    globalThis.createImageBitmap = vi
+      .fn()
+      .mockResolvedValue({ width: 100, height: 100, close: closeSpy });
+    const OrigOffscreen = globalThis.OffscreenCanvas;
+    globalThis.OffscreenCanvas = class {
+      getContext() {
+        return { fillRect: vi.fn(), drawImage: vi.fn() };
+      }
+      convertToBlob() {
+        return Promise.reject(new Error("encode error"));
+      }
+    } as unknown as typeof OffscreenCanvas;
+
+    try {
+      const res = await svgToBlobWorkerLogic({
+        svg: SAMPLE_SVG,
+        opts: { format: "webp", background: "#fff" },
+      }).catch((err: unknown) => err);
+      expect(res).toBeInstanceOf(Error);
+      expect(closeSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      globalThis.OffscreenCanvas = OrigOffscreen;
+      globalThis.createImageBitmap = origCreateImageBitmap;
+    }
   });
 });

@@ -91,6 +91,31 @@ const drawFittedImage = (
   );
 };
 
+const encodeCanvasWithFallback = async (
+  toBlob: (mimeType: string) => Promise<Blob>,
+  format: Format,
+  w: number,
+  h: number,
+  scale: number,
+  logPrefix: string,
+): Promise<SvgConversionResult> => {
+  const mimeType = `image/${format === "jpg" ? "jpeg" : format}`;
+  try {
+    const blob = await toBlob(mimeType);
+    const actualFormat =
+      blob.type && blob.type !== mimeType && blob.type === "image/png"
+        ? "png"
+        : format;
+    return { blob, width: w, height: h, format: actualFormat, scale };
+  } catch {
+    console.warn(
+      `[${logPrefix}] Format "${format}" unsupported. Falling back to PNG.`,
+    );
+    const blob = await toBlob("image/png");
+    return { blob, width: w, height: h, format: "png", scale };
+  }
+};
+
 const INLINE_WORKER_SCRIPT = `
 self.onmessage = async (e) => {
   const { id, svg, format, scale, quality, background, fit, width, height, maxCanvasDim } = e.data;
@@ -362,21 +387,14 @@ export const svgToBlob = async (
 
   drawFittedImage(ctx, img, w, h, fit, Boolean(rest.width && rest.height));
 
-  const mimeType = `image/${format === "jpg" ? "jpeg" : format}`;
-  try {
-    const blob = await canvasToBlob(canvas, mimeType, quality);
-    const actualFormat =
-      blob.type && blob.type !== mimeType && blob.type === "image/png"
-        ? "png"
-        : format;
-    return { blob, width: w, height: h, format: actualFormat, scale };
-  } catch {
-    console.warn(
-      `[svgToBlob] Format "${format}" unsupported. Falling back to PNG.`,
-    );
-    const blob = await canvasToBlob(canvas, "image/png", quality);
-    return { blob, width: w, height: h, format: "png", scale };
-  }
+  return encodeCanvasWithFallback(
+    (mimeType) => canvasToBlob(canvas, mimeType, quality),
+    format,
+    w,
+    h,
+    scale,
+    "svgToBlob",
+  );
 };
 
 /**
@@ -447,21 +465,14 @@ export const svgToBlobWorkerLogic = async (
       Boolean(rest.width && rest.height),
     );
 
-    const mimeType = `image/${format === "jpg" ? "jpeg" : format}`;
-    try {
-      const blob = await canvas.convertToBlob({ type: mimeType, quality });
-      const actualFormat =
-        blob.type && blob.type !== mimeType && blob.type === "image/png"
-          ? "png"
-          : format;
-      return { blob, width: w, height: h, format: actualFormat, scale };
-    } catch {
-      console.warn(
-        `[svgToBlobWorkerLogic] Format "${format}" unsupported. Falling back to PNG.`,
-      );
-      const blob = await canvas.convertToBlob({ type: "image/png", quality });
-      return { blob, width: w, height: h, format: "png", scale };
-    }
+    return await encodeCanvasWithFallback(
+      (mimeType) => canvas.convertToBlob({ type: mimeType, quality }),
+      format,
+      w,
+      h,
+      scale,
+      "svgToBlobWorkerLogic",
+    );
   } finally {
     imgBitmap.close?.();
   }
