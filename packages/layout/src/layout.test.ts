@@ -182,4 +182,39 @@ describe("@svg-fns/layout - updated empty SVG with mocked getBBox", () => {
     tightlyCropSvg(svg, { stripStyle: true });
     expect(svg.hasAttribute("style")).toBe(false);
   });
+
+  it("handles edge cases for ensureSvgPixelDimensions, measureSvgFontScale, and viewBox transforms", () => {
+    const noVb = '<svg width="100%" height="100%"><rect/></svg>';
+    expect(ensureSvgPixelDimensions(noVb)).toBe(noVb);
+
+    const mixedDims =
+      '<svg viewBox="0 0 200 100" width="150" height="100%"><rect/></svg>';
+    const normalized = ensureSvgPixelDimensions(mixedDims);
+    expect(normalized).toContain('width="150"');
+    expect(normalized).toContain('height="100"');
+
+    const emptySvg = createSampleSvg();
+    expect(measureSvgFontScale(emptySvg, 12)).toBe(1);
+    expect(measureSvgFontScale(emptySvg, 0)).toBe(1);
+    expect(measureSvgFontScale(emptySvg, Number.NaN)).toBe(1);
+
+    const blankText = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "text",
+    );
+    blankText.textContent = "   ";
+    emptySvg.appendChild(blankText);
+    expect(measureSvgFontScale(emptySvg, 12)).toBe(1);
+
+    const noVbSvg = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg",
+    ) as SVGSVGElement;
+    expect(translateViewBox(noVbSvg, 5, 5)).toBeNull();
+    expect(scaleViewBox(noVbSvg, 2)).toBeNull();
+    expect(() => scaleViewBox(emptySvg, 0)).toThrow("factor must be > 0");
+    expect(() => scaleViewBox(emptySvg, Number.NaN)).toThrow(
+      "factor must be > 0",
+    );
+  });
 });
