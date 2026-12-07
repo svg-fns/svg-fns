@@ -1,5 +1,6 @@
-import { isClient, isValidColor } from "@svg-fns/utils";
+import { isClient } from "@svg-fns/utils";
 import { getSvgColors as getSvgColorsClient } from "./client";
+import { collectSvgColors } from "./colors";
 
 /**
  * Compute a bounding box using `@resvg/resvg-js`.
@@ -89,24 +90,11 @@ export const getSvgBBox = async (svg: SVGSVGElement): Promise<DOMRect> => {
 /**
  * Extract fill & stroke colors from attributes (Node.js fallback).
  */
-export const getSvgColorsNode = (svg: SVGSVGElement) => {
-  const fills = new Set<string>();
-  const strokes = new Set<string>();
-  const elements = [svg, ...Array.from(svg.querySelectorAll<SVGElement>("*"))];
-
-  elements.forEach((el) => {
-    const fill = el.getAttribute("fill");
-    const stroke = el.getAttribute("stroke");
-    if (isValidColor(fill)) fills.add(fill);
-    if (isValidColor(stroke)) strokes.add(stroke);
-  });
-
-  return {
-    fills: [...fills],
-    strokes: [...strokes],
-    colors: [...new Set([...fills, ...strokes])],
-  };
-};
+export const getSvgColorsNode = (svg: SVGSVGElement) =>
+  collectSvgColors(svg, (el) => ({
+    fill: el.getAttribute("fill"),
+    stroke: el.getAttribute("stroke"),
+  }));
 
 /**
  * Extract all unique fill and stroke colors from an SVG element.

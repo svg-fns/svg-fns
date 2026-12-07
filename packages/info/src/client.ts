@@ -1,4 +1,4 @@
-import { isValidColor } from "@svg-fns/utils";
+import { collectSvgColors } from "./colors";
 
 /**
  * @module @svg-fns/info/client
@@ -64,22 +64,11 @@ export const getSvgAspectRatio = (svg: SVGSVGElement) => {
 /**
  * Extract fill & stroke colors using computed styles (browser only) - high fidelity.
  */
-export const getSvgColors = (svg: SVGSVGElement) => {
-  const fills = new Set<string>();
-  const strokes = new Set<string>();
-  const elements = [svg, ...Array.from(svg.querySelectorAll<SVGElement>("*"))];
-
-  elements.forEach((el) => {
+export const getSvgColors = (svg: SVGSVGElement) =>
+  collectSvgColors(svg, (el) => {
     const style = window.getComputedStyle(el);
-    const fill = style.getPropertyValue("fill");
-    const stroke = style.getPropertyValue("stroke");
-    if (isValidColor(fill)) fills.add(fill);
-    if (isValidColor(stroke)) strokes.add(stroke);
+    return {
+      fill: style.getPropertyValue("fill"),
+      stroke: style.getPropertyValue("stroke"),
+    };
   });
-
-  return {
-    fills: [...fills],
-    strokes: [...strokes],
-    colors: [...new Set([...fills, ...strokes])],
-  };
-};
