@@ -1,0 +1,84 @@
+{
+  "name": "@svg-fns/resvg-wasm",
+  "author": "Mayank Kumar Chaudhari <https://mayankchaudhari.com>",
+  "private": false,
+  "version": "0.0.0",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "description": "Universal WASM-based SVG-to-PNG rasterizer powered by @resvg/resvg-wasm. Works in browsers, Edge runtimes, Cloudflare Workers, and Node.js.",
+  "license": "MPL-2.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/svg-fns/svg-fns",
+    "directory": "packages/resvg-wasm"
+  },
+  "bugs": "https://github.com/svg-fns/svg-fns/issues",
+  "homepage": "https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/README.md",
+  "sideEffects": false,
+  "files": [
+    "dist/**"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "@resvg/resvg-wasm": "^2.6.2"
+  },
+  "peerDependenciesMeta": {
+    "@resvg/resvg-wasm": {
+      "optional": true
+    }
+  },
+  "forge": {
+    "aliases": [],
+    "icon": "Cpu",
+    "description": "Universal WASM-based SVG-to-PNG rasterizer powered by @resvg/resvg-wasm for browsers, Edge runtimes, and Node.js."
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/svg-fns"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/mayank1513"
+    }
+  ],
+  "keywords": [
+    "@svg-fns/resvg-wasm",
+    "svg-fns",
+    "svg",
+    "resvg",
+    "wasm",
+    "svg2png",
+    "rasterize",
+    "edge",
+    "cloudflare-workers"
+  ]
+}
