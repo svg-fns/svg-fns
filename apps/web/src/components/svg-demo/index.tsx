@@ -1,7 +1,7 @@
 "use client";
 
 import { Eye, Palette, Sparkles } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   downloadSvg,
   ensureSvgPixelDimensions,
@@ -36,7 +36,7 @@ export const SvgDemo = () => {
   const [copied, setCopied] = useState(false);
   const [exportStats, setExportStats] = useState<ExportStats | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const previewContainerRef = useRef<HTMLDivElement>(null);
+  const [previewUrl, setPreviewUrl] = useState<string>("");
 
   const inspection = useMemo<SvgInspection | null>(() => {
     if (typeof window === "undefined") return null;
@@ -66,17 +66,37 @@ export const SvgDemo = () => {
     setError(inspection?.error ?? null);
   }, [inspection]);
 
+  useEffect(() => {
+    if (!inspection?.sanitizedSvg) {
+      setPreviewUrl("");
+      return;
+    }
+    const blob = new Blob([inspection.sanitizedSvg], {
+      type: "image/svg+xml",
+    });
+    const url = URL.createObjectURL(blob);
+    setPreviewUrl(url);
+    return () => {
+      URL.revokeObjectURL(url);
+    };
+  }, [inspection?.sanitizedSvg]);
+
   const handleTightlyCrop = () => {
-    const container = previewContainerRef.current;
-    const svgEl = container?.querySelector("svg");
-    if (!svgEl) return;
-    const clone = svgEl.cloneNode(true) as SVGSVGElement;
-    container?.appendChild(clone);
     try {
-      tightlyCropSvg(clone, { padding: 8, stripStyle: true, round: true });
-      setSvgCode(serializeSvg(clone));
-    } finally {
-      clone.remove();
+      const svgEl = parseSvg(svgCode);
+      const host = document.createElement("div");
+      host.style.cssText =
+        "position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:-9999px;";
+      host.appendChild(svgEl);
+      document.body.appendChild(host);
+      try {
+        tightlyCropSvg(svgEl, { padding: 8, stripStyle: true, round: true });
+        setSvgCode(serializeSvg(svgEl));
+      } finally {
+        host.remove();
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to crop SVG");
     }
   };
 
@@ -231,14 +251,16 @@ export const SvgDemo = () => {
                   {error}
                 </div>
               ) : activeTab === "preview" ? (
-                <div
-                  ref={previewContainerRef}
-                  className="min-h-[240px] rounded-xl border border-border bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px] p-6 flex items-center justify-center overflow-auto"
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized via parseSvg + serializeSvg
-                  dangerouslySetInnerHTML={{
-                    __html: inspection?.sanitizedSvg ?? "",
-                  }}
-                />
+                <div className="min-h-[240px] rounded-xl border border-border bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px] p-6 flex items-center justify-center overflow-auto">
+                  {previewUrl && (
+                    // biome-ignore lint/performance/noImgElement: dynamic blob URL preview
+                    <img
+                      src={previewUrl}
+                      alt="SVG preview"
+                      className="max-w-full max-h-[260px] object-contain"
+                    />
+                  )}
+                </div>
               ) : (
                 <SvgInspector inspection={inspection} />
               )}
