@@ -36,11 +36,12 @@ Inspired by [`date-fns`](https://date-fns.org/) — small, focused, modular func
 
 ## 📦 Packages
 
-| Package                                  | Description                     | Example Functions                                                     |
-| ---------------------------------------- | ------------------------------- | --------------------------------------------------------------------- |
-| [`@svg-fns/io`](./packages/io)           | Parse, serialize, and load SVGs | `parseSvg`, `stringifySvg`, `loadSvg`                                 |
-| [`@svg-fns/info`](./packages/info)       | Extract information from SVGs   | `getSvgDimensions`, `getSvgAspectRatio`, `getSvgBBox`, `getSvgColors` |
-| [`@svg-fns/svg2img`](./packages/convert) | Convert SVGs between formats    | `svgToPng`, `svgToBase64`, `downloadSvg`                              |
+| Package                                        | Description                     | Example Functions                                                     |
+| ---------------------------------------------- | ------------------------------- | --------------------------------------------------------------------- |
+| [`@svg-fns/io`](./packages/io)                 | Parse, serialize, and load SVGs | `parseSvg`, `stringifySvg`, `loadSvg`                                 |
+| [`@svg-fns/info`](./packages/info)             | Extract information from SVGs   | `getSvgDimensions`, `getSvgAspectRatio`, `getSvgBBox`, `getSvgColors` |
+| [`@svg-fns/svg2img`](./packages/svg2img)       | Convert SVGs between formats    | `svgToPng`, `svgToBase64`, `downloadSvg`                              |
+| [`@svg-fns/resvg-wasm`](./packages/resvg-wasm) | WASM SVG-to-PNG rasterizer      | `svgToPngWasm`, `initResvgWasm`                                       |
 
 ---
 
