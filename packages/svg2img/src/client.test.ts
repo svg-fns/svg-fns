@@ -127,4 +127,17 @@ describe("svgToDataUrl", () => {
       expect(result.format).toBe(format);
     }
   });
+
+  it("clamps dimensions to maxCanvasDim and falls back when worker is unavailable", async () => {
+    const res = await svgToBlob(SAMPLE_SVG, {
+      format: "png",
+      width: 8000,
+      height: 4000,
+      maxCanvasDim: 2048,
+      useWorker: true,
+    });
+    expect(res.width).toBe(2048);
+    expect(res.height).toBe(1024);
+    expect(res.blob).toBeInstanceOf(Blob);
+  });
 });

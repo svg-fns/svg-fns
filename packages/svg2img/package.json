@@ -14,7 +14,7 @@
     "directory": "packages/svg2img"
   },
   "bugs": "https://github.com/svg-fns/svg-fns/issues",
-  "homepage": "https://github.com/svg-fns/svg-fns/tree/main/packages/convert/#readme",
+  "homepage": "https://github.com/svg-fns/svg-fns/tree/main/packages/svg2img/#readme",
   "sideEffects": false,
   "files": [
     "dist/**"
@@ -92,6 +92,13 @@
     "sharp": {
       "optional": true
     }
+  },
+  "forge": {
+    "aliases": [
+      "@svg-fns/convert"
+    ],
+    "icon": "Image",
+    "description": "Utility functions to convert SVGs into raster images, Base64, Blob, and Data URLs in browser and Node.js."
   },
   "publishConfig": {
     "access": "public",

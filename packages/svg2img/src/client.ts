@@ -2,6 +2,146 @@ import { blobToDataURL, canvasToBlob, resolveDimensions } from "@svg-fns/utils";
 import type { Options, SvgConversionResult } from "./types";
 import { parseOptions } from "./utils";
 
+const DEFAULT_MAX_CANVAS_DIM = 4096;
+
+/**
+ * Clamp target pixel dimensions to `maxDim` while preserving aspect ratio.
+ */
+const clampCanvasDimensions = (
+  w: number,
+  h: number,
+  maxDim = DEFAULT_MAX_CANVAS_DIM,
+): { w: number; h: number } => {
+  if (maxDim <= 0 || (w <= maxDim && h <= maxDim)) {
+    return { w: Math.max(1, Math.round(w)), h: Math.max(1, Math.round(h)) };
+  }
+  const ratio = Math.min(maxDim / w, maxDim / h);
+  return {
+    w: Math.max(1, Math.round(w * ratio)),
+    h: Math.max(1, Math.round(h * ratio)),
+  };
+};
+
+const INLINE_WORKER_SCRIPT = `
+self.onmessage = async (e) => {
+  const { id, svg, format, scale, quality, background, maxCanvasDim } = e.data;
+  let bitmap;
+  try {
+    const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    bitmap = await createImageBitmap(svgBlob);
+    const origW = bitmap.width;
+    const origH = bitmap.height;
+    if (!origW || !origH) throw new Error("Invalid SVG dimensions");
+    const limit = maxCanvasDim > 0 ? maxCanvasDim : ${DEFAULT_MAX_CANVAS_DIM};
+    const safeScale = Math.min(scale, limit / origW, limit / origH);
+    const w = Math.max(1, Math.round(origW * safeScale));
+    const h = Math.max(1, Math.round(origH * safeScale));
+    const canvas = new OffscreenCanvas(w, h);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("OffscreenCanvas 2d context unavailable");
+    if (background) {
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    const mime = "image/" + (format === "jpg" ? "jpeg" : format);
+    const outBlob = await canvas.convertToBlob({ type: mime, quality });
+    if (!outBlob || outBlob.size === 0) {
+      throw new Error("OffscreenCanvas produced empty blob");
+    }
+    self.postMessage({ id, blob: outBlob, width: w, height: h, format });
+  } catch (err) {
+    self.postMessage({ id, error: err instanceof Error ? err.message : String(err) });
+  } finally {
+    bitmap?.close?.();
+  }
+};
+`;
+
+let workerInstance: Worker | null = null;
+let workerFailed = false;
+let nextWorkerReqId = 1;
+const pendingWorkerReqs = new Map<
+  number,
+  {
+    resolve: (res: SvgConversionResult) => void;
+    reject: (err: Error) => void;
+  }
+>();
+
+const getSvgWorker = (): Worker | null => {
+  if (workerFailed) return null;
+  if (workerInstance) return workerInstance;
+  if (
+    typeof Worker === "undefined" ||
+    typeof OffscreenCanvas === "undefined" ||
+    typeof createImageBitmap === "undefined" ||
+    typeof URL.createObjectURL !== "function"
+  ) {
+    return null;
+  }
+  try {
+    const blob = new Blob([INLINE_WORKER_SCRIPT], {
+      type: "application/javascript",
+    });
+    const url = URL.createObjectURL(blob);
+    workerInstance = new Worker(url);
+    URL.revokeObjectURL(url);
+    workerInstance.onmessage = (e) => {
+      const { id, blob: outBlob, width, height, format, error } = e.data ?? {};
+      const entry = pendingWorkerReqs.get(id);
+      if (!entry) return;
+      pendingWorkerReqs.delete(id);
+      if (error || !outBlob) {
+        entry.reject(new Error(error ?? "Worker rasterization failed"));
+      } else {
+        entry.resolve({ blob: outBlob, width, height, format });
+      }
+    };
+    workerInstance.onerror = () => {
+      workerFailed = true;
+      for (const [, entry] of pendingWorkerReqs) {
+        entry.reject(new Error("SVG Worker failed"));
+      }
+      pendingWorkerReqs.clear();
+      workerInstance?.terminate();
+      workerInstance = null;
+    };
+    return workerInstance;
+  } catch {
+    workerFailed = true;
+    return null;
+  }
+};
+
+const rasterizeWithInlineWorker = (
+  svg: string,
+  opts?: Options,
+): Promise<SvgConversionResult> => {
+  const worker = getSvgWorker();
+  if (!worker) {
+    return Promise.reject(new Error("SVG Worker unavailable"));
+  }
+  const { format, quality, scale, background, maxCanvasDim } =
+    parseOptions(opts);
+  const id = nextWorkerReqId++;
+  return new Promise((resolve, reject) => {
+    pendingWorkerReqs.set(id, {
+      resolve: (res) => resolve({ ...res, scale }),
+      reject,
+    });
+    worker.postMessage({
+      id,
+      svg,
+      format,
+      scale,
+      quality,
+      background,
+      maxCanvasDim,
+    });
+  });
+};
+
 /**
  * Draws an image or bitmap onto a 2D canvas context respecting the requested fit mode.
  */
@@ -73,6 +213,14 @@ export const svgToBlob = async (
     return { blob: svgBlob, format };
   }
 
+  if (rest.useWorker) {
+    try {
+      return await rasterizeWithInlineWorker(svg, opts);
+    } catch {
+      // Fallback to main-thread <canvas> when Worker/OffscreenCanvas SVG decode is unsupported
+    }
+  }
+
   const img = new Image();
   img.src = URL.createObjectURL(svgBlob);
   await new Promise<void>((res, rej) => {
@@ -83,8 +231,11 @@ export const svgToBlob = async (
 
   const { width, height } = resolveDimensions(rest, img);
 
-  const w = Math.round(width * scale);
-  const h = Math.round(height * scale);
+  const { w, h } = clampCanvasDimensions(
+    width * scale,
+    height * scale,
+    rest.maxCanvasDim,
+  );
 
   const canvas = Object.assign(document.createElement("canvas"), {
     width: w,
@@ -155,8 +306,11 @@ export const svgToBlobWorkerLogic = async (
   // Dimensions must be resolved using the bitmap's intrinsic size
   const { width, height } = resolveDimensions(rest, imgBitmap);
 
-  const w = Math.round(width * scale);
-  const h = Math.round(height * scale);
+  const { w, h } = clampCanvasDimensions(
+    width * scale,
+    height * scale,
+    rest.maxCanvasDim,
+  );
 
   const canvas = new OffscreenCanvas(w, h);
 

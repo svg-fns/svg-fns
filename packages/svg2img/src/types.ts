@@ -42,6 +42,19 @@ export interface SvgConversionOptions {
   background?: string;
 
   /**
+   * Maximum canvas width/height in pixels to prevent GPU/OffscreenCanvas allocation failures.
+   * @default 4096
+   */
+  maxCanvasDim?: number;
+
+  /**
+   * Attempt Web Worker (`OffscreenCanvas` + `createImageBitmap`) rasterization first in browsers,
+   * automatically falling back to main-thread `<canvas>` if unsupported.
+   * @default false
+   */
+  useWorker?: boolean;
+
+  /**
    * Resizing mode:
    * - `"cover"`   → Fill box completely, crop overflow
    * - `"contain"` → Fit inside box, may letterbox
