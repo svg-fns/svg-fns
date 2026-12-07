@@ -161,11 +161,32 @@ export const updateDimensions = (
  * - Returns the raw transformed box; if you need union across multiple elements,
  *   compose with a `unionRects` utility.
  */
-export const getBBoxWithTransform = (el: SVGGraphicsElement): Rect => {
+const isInvertibleMatrix = (m: DOMMatrix): boolean =>
+  Math.abs(m.a * m.d - m.b * m.c) > 1e-10;
+
+export const getBBoxWithTransform = (
+  el: SVGGraphicsElement,
+  rootSvg?: SVGSVGElement | null,
+): Rect => {
   try {
     const localBox = el.getBBox();
-    const ctm = el.getCTM?.();
-    if (!ctm) return localBox; // no transform → fallback
+    const targetSvg = rootSvg ?? el.ownerSVGElement;
+
+    // Root <svg> getBBox() is already in its own user coordinate system (viewBox space);
+    // applying its own CTM would wrongly scale/offset by viewport & viewBox.
+    if (!targetSvg || el === targetSvg) {
+      if (!isValidRect(localBox)) throw new Error("Invalid rect");
+      return localBox;
+    }
+
+    const elCtm = el.getScreenCTM?.() ?? el.getCTM?.();
+    if (!elCtm) return localBox; // no transform → fallback
+
+    const rootCtm = targetSvg.getScreenCTM?.() ?? targetSvg.getCTM?.();
+    const ctm =
+      rootCtm && isInvertibleMatrix(rootCtm)
+        ? rootCtm.inverse().multiply(elCtm)
+        : elCtm;
 
     const corners = [
       new DOMPoint(localBox.x, localBox.y),
@@ -205,13 +226,13 @@ export const getContentBBox = (
   svg: SVGSVGElement,
   clipToViewBox = false,
 ): Rect => {
-  let bbox: Rect = getBBoxWithTransform(svg);
+  let bbox: Rect = getBBoxWithTransform(svg, svg);
 
   if (!clipToViewBox) {
     for (const el of svg.querySelectorAll<SVGGraphicsElement>(
       "g, use, path, rect, circle, ellipse, line, polygon, polyline, text, image",
     )) {
-      bbox = unionRects(bbox, getBBoxWithTransform(el));
+      bbox = unionRects(bbox, getBBoxWithTransform(el, svg));
     }
   }
 

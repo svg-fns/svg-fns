@@ -217,4 +217,110 @@ describe("@svg-fns/layout - updated empty SVG with mocked getBBox", () => {
       "factor must be > 0",
     );
   });
+
+  it("tightlyCropSvg ignores root svg viewport CTM scaling/offset and resolves child CTMs relative to root", () => {
+    const svg = createSampleSvg();
+    svg.setAttribute("viewBox", "-50 -20 900 500");
+    svg.setAttribute("width", "100%");
+
+    vi.spyOn(svg, "getBBox").mockReturnValue({
+      x: -40,
+      y: -15,
+      width: 880,
+      height: 470,
+    } as DOMRect);
+
+    // Simulate browser CTM when a 900-wide viewBox is laid out in a 624px container
+    const rootCtm = {
+      a: 0.6933,
+      b: 0,
+      c: 0,
+      d: 0.6933,
+      e: 34.665,
+      f: 13.866,
+      inverse() {
+        return {
+          multiply(other: { e: number; f: number }) {
+            return {
+              a: 1,
+              b: 0,
+              c: 0,
+              d: 1,
+              e: (other.e - rootCtm.e) / rootCtm.a,
+              f: (other.f - rootCtm.f) / rootCtm.d,
+            };
+          },
+        };
+      },
+    } as unknown as DOMMatrix;
+
+    Object.defineProperty(svg, "getScreenCTM", {
+      value: () => rootCtm,
+      configurable: true,
+    });
+    Object.defineProperty(svg, "getCTM", {
+      value: () => rootCtm,
+      configurable: true,
+    });
+
+    const { box } = tightlyCropSvg(svg, { padding: 4, clipToViewBox: true });
+    expect(box.x).toBeCloseTo(-44);
+    expect(box.y).toBeCloseTo(-19);
+    expect(box.width).toBeCloseTo(888);
+    expect(box.height).toBeCloseTo(478);
+
+    // Child element with a +20, +10 translation in SVG user space
+    const rect = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "rect",
+    ) as SVGRectElement;
+    svg.appendChild(rect);
+    vi.spyOn(rect, "getBBox").mockReturnValue({
+      x: 840,
+      y: 0,
+      width: 50,
+      height: 40,
+    } as DOMRect);
+    Object.defineProperty(rect, "getScreenCTM", {
+      value: () => ({
+        a: rootCtm.a,
+        b: 0,
+        c: 0,
+        d: rootCtm.d,
+        e: rootCtm.e + 20 * rootCtm.a,
+        f: rootCtm.f + 10 * rootCtm.d,
+      }),
+      configurable: true,
+    });
+
+    const prevDomPoint = globalThis.DOMPoint;
+    globalThis.DOMPoint = class {
+      x: number;
+      y: number;
+      constructor(x = 0, y = 0) {
+        this.x = x;
+        this.y = y;
+      }
+      matrixTransform(m: {
+        a: number;
+        b: number;
+        c: number;
+        d: number;
+        e: number;
+        f: number;
+      }) {
+        return new globalThis.DOMPoint(
+          this.x * m.a + this.y * m.c + m.e,
+          this.x * m.b + this.y * m.d + m.f,
+        );
+      }
+    } as unknown as typeof DOMPoint;
+
+    try {
+      const fullBox = computeTrimBox(svg, 0, false);
+      expect(fullBox.width).toBeCloseTo(950);
+    } finally {
+      globalThis.DOMPoint = prevDomPoint;
+    }
+  });
 });
