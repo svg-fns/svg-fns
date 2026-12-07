@@ -241,11 +241,66 @@ export const computeTrimBox = (
 };
 
 /**
+ * Replace percentage or missing `width`/`height` attributes on a root `<svg>` tag
+ * with explicit pixel dimensions derived from its `viewBox`.
+ *
+ * Useful for diagrams (e.g. Mermaid Gantt) that emit `width="100%"` without pixel bounds.
+ */
+export const ensureSvgPixelDimensions = (svg: string): string => {
+  const vbMatch =
+    /viewBox=["']\s*[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)\s*["']/i.exec(svg);
+  if (!vbMatch) return svg;
+  const [, vbW, vbH] = vbMatch;
+  return svg.replace(/<svg\b([^>]*)>/i, (_full, attrs: string) => {
+    let next = attrs;
+    if (/\bwidth=["'][^"']*%["']/i.test(next)) {
+      next = next.replace(/\bwidth=["'][^"']*["']/i, `width="${vbW}"`);
+    } else if (!/\bwidth=/i.test(next)) {
+      next += ` width="${vbW}"`;
+    }
+    if (/\bheight=["'][^"']*%["']/i.test(next)) {
+      next = next.replace(/\bheight=["'][^"']*["']/i, `height="${vbH}"`);
+    } else if (!/\bheight=/i.test(next)) {
+      next += ` height="${vbH}"`;
+    }
+    return `<svg${next}>`;
+  });
+};
+
+/**
+ * Measure median `<text>` / `foreignObject` font size in an SVG and return a clamped
+ * downscale factor (`0.55..1`) to normalize diagram typography against a target pixel size.
+ */
+export const measureSvgFontScale = (
+  svg: SVGSVGElement,
+  targetFontPx: number,
+): number => {
+  if (!Number.isFinite(targetFontPx) || targetFontPx <= 0) return 1;
+  const nodes = svg.querySelectorAll(
+    "text, foreignObject span, foreignObject div, foreignObject p",
+  );
+  if (!nodes.length) return 1;
+  const sizes: number[] = [];
+  const limit = Math.min(nodes.length, 60);
+  for (let i = 0; i < limit; i++) {
+    const el = nodes[i];
+    if (!el.textContent?.trim()) continue;
+    const px = Number.parseFloat(getComputedStyle(el).fontSize);
+    if (!Number.isNaN(px) && px > 0) sizes.push(px);
+  }
+  if (!sizes.length) return 1;
+  sizes.sort((a, b) => a - b);
+  const medianPx = sizes[Math.floor(sizes.length / 2)];
+  if (medianPx <= targetFontPx) return 1;
+  return Math.max(0.55, Math.min(1, targetFontPx / medianPx));
+};
+
+/**
  * Tightly crop an SVG to content.
  *
  * @param svg SVG element
- * @param opts Options (padding, mutate, preserveDimensions, round)
- * @returns { box, apply } where apply() applies crop
+ * @param opts Options (padding, mutate, preserveDimensions, round, clipToViewBox, stripStyle)
+ * @returns `{ box, apply }` where `apply()` applies the crop
  */
 export const tightlyCropSvg = (
   svg: SVGSVGElement,
@@ -255,6 +310,7 @@ export const tightlyCropSvg = (
     preserveDimensions?: boolean;
     round?: boolean;
     clipToViewBox?: boolean;
+    stripStyle?: boolean;
   },
 ): { box: Rect; apply: (target?: SVGSVGElement) => SVGSVGElement } => {
   const padding = opts?.padding ?? 0;
@@ -263,6 +319,7 @@ export const tightlyCropSvg = (
     setViewBox(target, box, { round: opts?.round });
     if (!opts?.preserveDimensions)
       updateDimensions(target, box.width, box.height);
+    if (opts?.stripStyle) target.removeAttribute("style");
     return target;
   };
 

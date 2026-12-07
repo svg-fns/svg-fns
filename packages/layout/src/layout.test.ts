@@ -3,8 +3,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   computeTrimBox,
+  ensureSvgPixelDimensions,
   getDimensions,
   getViewBox,
+  measureSvgFontScale,
   parseDimension,
   parseViewBox,
   scaleViewBox,
@@ -148,5 +150,36 @@ describe("@svg-fns/layout - updated empty SVG with mocked getBBox", () => {
     expect(parseViewBox(null)).toBeNull();
     expect(parseViewBox("0 0 50")).toBeNull();
     expect(parseViewBox("a b c d")).toBeNull();
+  });
+
+  it("ensureSvgPixelDimensions replaces percentage and missing dimensions from viewBox", () => {
+    const pctSvg =
+      '<svg viewBox="0 0 800 400" width="100%" height="100%"><rect/></svg>';
+    expect(ensureSvgPixelDimensions(pctSvg)).toContain(
+      'width="800" height="400"',
+    );
+
+    const noDimsSvg = '<svg viewBox="10 20 300 150"><rect/></svg>';
+    expect(ensureSvgPixelDimensions(noDimsSvg)).toContain(
+      'width="300" height="150"',
+    );
+  });
+
+  it("measureSvgFontScale computes clamped downscale factor", () => {
+    const svg = createSampleSvg();
+    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    text.textContent = "Label";
+    text.style.fontSize = "24px";
+    svg.appendChild(text);
+
+    expect(measureSvgFontScale(svg, 12)).toBeCloseTo(0.55);
+    expect(measureSvgFontScale(svg, 30)).toBe(1);
+  });
+
+  it("tightlyCropSvg strips inline style when stripStyle is true", () => {
+    const svg = createSampleSvg();
+    svg.setAttribute("style", "max-width: 100%");
+    tightlyCropSvg(svg, { stripStyle: true });
+    expect(svg.hasAttribute("style")).toBe(false);
   });
 });
