@@ -1,11 +1,23 @@
 # @svg-fns/math <img src="https://raw.githubusercontent.com/mayank1513/mayank1513/main/popper.png" style="height: 40px"/>
 
-[![test](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml/badge.svg)](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg)](https://codecov.io/gh/svg-fns/svg-fns)
-[![Version](https://img.shields.io/npm/v/@svg-fns/math.svg?colorB=green)](https://www.npmjs.com/package/@svg-fns/math)
-[![Downloads](https://img.jsdelivr.com/img.shields.io/npm/d18m/@svg-fns/math.svg)](https://www.npmjs.com/package/@svg-fns/math)
-![npm bundle size](https://img.shields.io/bundlephobia/minzip/@svg-fns/math)
-[![NPM License](https://img.shields.io/npm/l/@svg-fns/math)](../../LICENSE)
+<p className="flex gap-2">
+  <a href="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml" rel="noopener noreferrer">
+    <img alt="CI" src="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml/badge.svg" />
+  </a>
+  <a href="https://codecov.io/gh/svg-fns/svg-fns/tree/main/packages/math" rel="noopener noreferrer">
+    <img alt="codecov" src="https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg?flag=@svg-fns/math" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/math" rel="noopener noreferrer">
+    <img alt="npm version" src="https://img.shields.io/npm/v/@svg-fns/math" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/math" rel="noopener noreferrer">
+    <img alt="npm downloads" src="https://img.shields.io/npm/d18m/@svg-fns/math" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/math" rel="noopener noreferrer">
+    <img alt="npm bundle size" src="https://img.shields.io/bundlephobia/minzip/@svg-fns/math" />
+  </a>
+  <img alt="license" src="https://img.shields.io/npm/l/@svg-fns/math" />
+</p>
 
 High-quality, fully-typed **SVG math utilities** for 2D transformations, geometry calculations, and path generation.  
 Part of the `@svg-fns` ecosystem, designed for **production-grade projects**.

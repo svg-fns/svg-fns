@@ -1,16 +1,28 @@
 # @svg-fns/info <img src="https://raw.githubusercontent.com/mayank1513/mayank1513/main/popper.png" style="height: 40px"/>
 
-[![test](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml/badge.svg)](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg)](https://codecov.io/gh/svg-fns/svg-fns)
-[![Version](https://img.shields.io/npm/v/@svg-fns/info.svg?colorB=green)](https://www.npmjs.com/package/@svg-fns/info)
-[![Downloads](https://img.jsdelivr.com/img.shields.io/npm/d18m/@svg-fns/info.svg)](https://www.npmjs.com/package/@svg-fns/info)
-![npm bundle size](https://img.shields.io/bundlephobia/minzip/@svg-fns/info)
-[![NPM License](https://img.shields.io/npm/l/@svg-fns/info)](../../LICENSE)
+<p className="flex gap-2">
+  <a href="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml" rel="noopener noreferrer">
+    <img alt="CI" src="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml/badge.svg" />
+  </a>
+  <a href="https://codecov.io/gh/svg-fns/svg-fns/tree/main/packages/info" rel="noopener noreferrer">
+    <img alt="codecov" src="https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg?flag=@svg-fns/info" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/info" rel="noopener noreferrer">
+    <img alt="npm version" src="https://img.shields.io/npm/v/@svg-fns/info" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/info" rel="noopener noreferrer">
+    <img alt="npm downloads" src="https://img.shields.io/npm/d18m/@svg-fns/info" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/info" rel="noopener noreferrer">
+    <img alt="npm bundle size" src="https://img.shields.io/bundlephobia/minzip/@svg-fns/info" />
+  </a>
+  <img alt="license" src="https://img.shields.io/npm/l/@svg-fns/info" />
+</p>
 
 Lightweight, **tree-shakeable utilities** to extract structured **information from SVGs**.
 Works seamlessly in both **browser** and **Node.js** (with DOM shims like JSDOM).
 
-> Part of the [`svg-fns`](https://github.com/your-org/svg-fns) ecosystem — modular SVG utilities inspired by `date-fns`.
+> Part of the [`svg-fns`](https://github.com/svg-fns/svg-fns) ecosystem — modular SVG utilities inspired by `date-fns`.
 
 ---
 
@@ -47,7 +59,12 @@ yarn add @svg-fns/info
 ## 🚀 Usage
 
 ```ts
-import { getSvgDimensions, getSvgAspectRatio, getSvgBBox, getSvgColors } from "@svg-fns/info";
+import {
+  getSvgDimensions,
+  getSvgAspectRatio,
+  getSvgBBox,
+  getSvgColors,
+} from "@svg-fns/info";
 
 const svg = document.querySelector("svg")!;
 
@@ -87,7 +104,6 @@ console.log(getSvgDimensions(svgElement));
 
 - **Browser:** Uses native DOM APIs (`getBBox()`, `getComputedStyle`) → fast and accurate.
 - **Node.js:**
-
   - With [`@resvg/resvg-js`](https://github.com/yisibl/resvg-js) → accurate bounding boxes (Rust-based).
   - Without Resvg → fallback approximation by traversing child elements.
 

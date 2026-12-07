@@ -1,10 +1,23 @@
 # @svg-fns/svg2img <img src="https://raw.githubusercontent.com/mayank1513/mayank1513/main/popper.png" style="height: 40px"/>
 
-[![test](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml/badge.svg)](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg)](https://codecov.io/gh/svg-fns/svg-fns)
-[![Version](https://img.shields.io/npm/v/@svg-fns/svg2img.svg?colorB=green)](https://www.npmjs.com/package/@svg-fns/svg2img)
-[![Downloads](https://img.jsdelivr.com/img.shields.io/npm/d18m/@svg-fns/svg2img.svg)](https://www.npmjs.com/package/@svg-fns/svg2img)
-![npm bundle size](https://img.shields.io/bundlephobia/minzip/@svg-fns/svg2img)
+<p className="flex gap-2">
+  <a href="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml" rel="noopener noreferrer">
+    <img alt="CI" src="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml/badge.svg" />
+  </a>
+  <a href="https://codecov.io/gh/svg-fns/svg-fns/tree/main/packages/svg2img" rel="noopener noreferrer">
+    <img alt="codecov" src="https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg?flag=@svg-fns/svg2img" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/svg2img" rel="noopener noreferrer">
+    <img alt="npm version" src="https://img.shields.io/npm/v/@svg-fns/svg2img" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/svg2img" rel="noopener noreferrer">
+    <img alt="npm downloads" src="https://img.shields.io/npm/d18m/@svg-fns/svg2img" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/svg2img" rel="noopener noreferrer">
+    <img alt="npm bundle size" src="https://img.shields.io/bundlephobia/minzip/@svg-fns/svg2img" />
+  </a>
+  <img alt="license" src="https://img.shields.io/npm/l/@svg-fns/svg2img" />
+</p>
 
 > **Convert SVG to PNG, JPEG, WebP, AVIF, Data URL, Blob, or Buffer — isomorphic, tree-shakeable, and typed.**
 

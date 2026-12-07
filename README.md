@@ -1,11 +1,23 @@
 # SVG Fns <img src="https://raw.githubusercontent.com/mayank1513/mayank1513/main/popper.png" style="height: 40px"/>
 
-[![test](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml/badge.svg)](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg?flag=io)](https://codecov.io/gh/svg-fns/svg-fns/tree/main/packages/io)
-[![Version](https://img.shields.io/npm/v/svg-fns.svg?colorB=green)](https://www.npmjs.com/package/svg-fns)
-[![Downloads](https://img.jsdelivr.com/img.shields.io/npm/d18m/svg-fns.svg)](https://www.npmjs.com/package/svg-fns)
-![npm bundle size](https://img.shields.io/bundlephobia/minzip/svg-fns)
-[![NPM License](https://img.shields.io/npm/l/svg-fns)](./LICENSE)
+<p className="flex gap-2">
+  <a href="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml" rel="noopener noreferrer">
+    <img alt="CI" src="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml/badge.svg" />
+  </a>
+  <a href="https://codecov.io/gh/svg-fns/svg-fns/tree/main/packages/svg-fns" rel="noopener noreferrer">
+    <img alt="codecov" src="https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg?flag=svg-fns" />
+  </a>
+  <a href="https://npmjs.com/package/svg-fns" rel="noopener noreferrer">
+    <img alt="npm version" src="https://img.shields.io/npm/v/svg-fns" />
+  </a>
+  <a href="https://npmjs.com/package/svg-fns" rel="noopener noreferrer">
+    <img alt="npm downloads" src="https://img.shields.io/npm/d18m/svg-fns" />
+  </a>
+  <a href="https://npmjs.com/package/svg-fns" rel="noopener noreferrer">
+    <img alt="npm bundle size" src="https://img.shields.io/bundlephobia/minzip/svg-fns" />
+  </a>
+  <img alt="license" src="https://img.shields.io/npm/l/svg-fns" />
+</p>
 
 ![SVG Functions](./logo.jpg)
 

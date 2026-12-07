@@ -2,7 +2,7 @@
   "title": "@svg-fns/io",
   "description": "Simple and fast utilities to parse, serialize, and load SVG strings and elements. Optimized for both browser and Node.js environments.",
   "tagLine": "Simple and fast utilities to parse, serialize, and load SVG strings and elements. Optimized for both browser and Node.js environments.",
-  "lastModified": "2026-12-06T23:27:44.190Z",
+  "lastModified": "2026-12-07T01:59:10.090Z",
   "version": "1.0.1",
   "root": true,
   "icon": "FileCode",

@@ -2,7 +2,7 @@
   "title": "svg-fns",
   "description": "Lightweight, tree-shakeable utilities for working with SVGs. Modular design inspired by date-fns — import only what you need.",
   "tagLine": "Lightweight, tree-shakeable utilities for working with SVGs. Modular design inspired by date-fns — import only what you need.",
-  "lastModified": "2026-12-06T23:27:53.228Z",
+  "lastModified": "2026-12-07T01:59:26.419Z",
   "version": "0.1.2",
   "root": true,
   "icon": "FileCode",

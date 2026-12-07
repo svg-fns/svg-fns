@@ -1,11 +1,23 @@
 # @svg-fns/io <img src="https://raw.githubusercontent.com/mayank1513/mayank1513/main/popper.png" style="height: 40px"/>
 
-[![test](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml/badge.svg)](https://github.com/svg-fns/svg-fns/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg)](https://codecov.io/gh/svg-fns/svg-fns)
-[![Version](https://img.shields.io/npm/v/@svg-fns/io.svg?colorB=green)](https://www.npmjs.com/package/@svg-fns/io)
-[![Downloads](https://img.jsdelivr.com/img.shields.io/npm/d18m/@svg-fns/io.svg)](https://www.npmjs.com/package/@svg-fns/io)
-![npm bundle size](https://img.shields.io/bundlephobia/minzip/@svg-fns/io)
-[![NPM License](https://img.shields.io/npm/l/@svg-fns/io)](../../LICENSE)
+<p className="flex gap-2">
+  <a href="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml" rel="noopener noreferrer">
+    <img alt="CI" src="https://github.com/svg-fns/svg-fns/actions/workflows/ci.yml/badge.svg" />
+  </a>
+  <a href="https://codecov.io/gh/svg-fns/svg-fns/tree/main/packages/io" rel="noopener noreferrer">
+    <img alt="codecov" src="https://codecov.io/gh/svg-fns/svg-fns/graph/badge.svg?flag=@svg-fns/io" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/io" rel="noopener noreferrer">
+    <img alt="npm version" src="https://img.shields.io/npm/v/@svg-fns/io" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/io" rel="noopener noreferrer">
+    <img alt="npm downloads" src="https://img.shields.io/npm/d18m/@svg-fns/io" />
+  </a>
+  <a href="https://npmjs.com/package/@svg-fns/io" rel="noopener noreferrer">
+    <img alt="npm bundle size" src="https://img.shields.io/bundlephobia/minzip/@svg-fns/io" />
+  </a>
+  <img alt="license" src="https://img.shields.io/npm/l/@svg-fns/io" />
+</p>
 
 Feather-light **I/O utilities for working with SVGs** in **browser** and **Node.js**. Minimal, dev-friendly, and universal.
 
@@ -58,7 +70,6 @@ Feather-light **I/O utilities for working with SVGs** in **browser** and **Node.
 <summary>Loading SVGs</summary>
 
 - `loadSvg(input: string | File | Blob | URL, config?)` – unified loader.
-
   - Browser: string, File, Blob, URL
   - Node.js: string, URL (via fetch)
 
