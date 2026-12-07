@@ -6,11 +6,11 @@
       "always",
       [
         "@app/web",
-        "@svg-fns/convert",
         "@svg-fns/info",
         "@svg-fns/io",
         "@svg-fns/layout",
         "@svg-fns/math",
+        "@svg-fns/resvg-wasm",
         "@svg-fns/svg2img",
         "@svg-fns/types",
         "@svg-fns/utils",

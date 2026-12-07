@@ -1,9 +1,5 @@
 [
   {
-    "name": "@svg-fns/convert",
-    "dir": "packages/convert"
-  },
-  {
     "name": "@svg-fns/info",
     "dir": "packages/info"
   },
@@ -18,6 +14,10 @@
   {
     "name": "@svg-fns/math",
     "dir": "packages/math"
+  },
+  {
+    "name": "@svg-fns/resvg-wasm",
+    "dir": "packages/resvg-wasm"
   },
   {
     "name": "@svg-fns/svg2img",

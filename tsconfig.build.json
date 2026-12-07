@@ -4,11 +4,14 @@
     "ignoreDeprecations": "6.0",
     "rootDir": "../../",
     "paths": {
-      "@svg-fns/convert": ["./packages/convert/src", "./packages/convert/dist"],
       "@svg-fns/info": ["./packages/info/src", "./packages/info/dist"],
       "@svg-fns/io": ["./packages/io/src", "./packages/io/dist"],
       "@svg-fns/layout": ["./packages/layout/src", "./packages/layout/dist"],
       "@svg-fns/math": ["./packages/math/src", "./packages/math/dist"],
+      "@svg-fns/resvg-wasm": [
+        "./packages/resvg-wasm/src",
+        "./packages/resvg-wasm/dist"
+      ],
       "@svg-fns/svg2img": ["./packages/svg2img/src", "./packages/svg2img/dist"],
       "@svg-fns/types": ["./packages/types/src", "./packages/types/dist"],
       "@svg-fns/utils": ["./packages/utils/src", "./packages/utils/dist"],

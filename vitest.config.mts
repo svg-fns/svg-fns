@@ -10,7 +10,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["vitest.setup.ts"],
     projects: readdirSync("./packages", { withFileTypes: true })
-      .filter((dirent) => dirent.isDirectory() && dirent.name !== "convert")
+      .filter((dirent) => dirent.isDirectory())
       .map(({ name }) => {
         const pkgDir = `./packages/${name}`;
         const hasLocalConfig =
@@ -37,7 +37,6 @@ export default defineConfig({
         "packages/**/src/**/types.ts",
         "packages/**/src/**/*.test.*",
         "packages/**/src/**/declaration.d.ts",
-        "packages/convert/**/*.*",
       ],
       reporter: ["lcovonly", "text"],
     },
