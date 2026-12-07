@@ -25,8 +25,9 @@ export interface ResvgWasmModule {
  */
 export interface ResvgWasmOptions {
   /**
-   * Optional `.wasm` binary, `WebAssembly.Module`, `Response`, or URL passed to `initWasm(...)`.
-   * Omit if `initWasm` was already called by the host or to use the default CDN WASM.
+   * Optional `.wasm` binary (`ArrayBuffer | Uint8Array`), `WebAssembly.Module`, `Response`, `URL`,
+   * or URL string passed to `initWasm(...)`. Note: `@resvg/resvg-wasm` can only be initialized
+   * once per runtime; subsequent calls reuse the existing initialization for that module instance.
    */
   wasm?: unknown;
 
@@ -37,7 +38,7 @@ export interface ResvgWasmOptions {
   skipInit?: boolean;
 
   /**
-   * Zoom scale factor applied when rasterizing (e.g. `2` for 2x DPI).
+   * Zoom scale factor applied when rasterizing (must be a finite positive number, e.g. `2` for 2x DPI).
    * @default 1
    */
   scale?: number;
@@ -67,7 +68,7 @@ export interface ResvgWasmOptions {
   /** Default font family fallback passed to `resvg`. */
   defaultFontFamily?: string;
 
-  /** Additional options forwarded to `new Resvg(svg, options)`. */
+  /** Additional options forwarded to `new Resvg(svg, options)` (`font` is merged shallowly). */
   resvgOptions?: Record<string, unknown>;
 
   /** Optional injected `@resvg/resvg-wasm` module (useful for testing or custom WASM builds). */
@@ -78,7 +79,7 @@ export interface ResvgWasmOptions {
  * Result returned by {@link svgToPngWasm}.
  */
 export interface ResvgRenderResult {
-  /** Encoded PNG bytes. */
+  /** Encoded PNG bytes (copied out of WASM linear memory). */
   data: Uint8Array;
   /** Rendered pixel width. */
   width: number;
@@ -93,16 +94,18 @@ const DEFAULT_FONT_CDN_URL =
   "https://cdn.jsdelivr.net/npm/roboto-font@0.1.0/fonts/Roboto/roboto-regular-webfont.ttf";
 
 let cachedModulePromise: Promise<ResvgWasmModule> | null = null;
-let wasmInitPromise: Promise<void> | null = null;
+let wasmInitByModule = new WeakMap<ResvgWasmModule, Promise<void>>();
 let cachedDefaultFontPromise: Promise<Uint8Array[]> | null = null;
 
 /**
- * Reset cached WASM module, initialization promise, and default font buffers.
- * Primarily intended for unit tests or re-initializing with a different WASM binary.
+ * Reset cached module import, per-module init map, and default font buffers.
+ *
+ * @internal Intended for unit tests using isolated/mocked module instances;
+ * resetting does not undo `wasm-bindgen` state on an already-initialized real WASM module.
  */
 export const resetResvgWasmCache = (): void => {
   cachedModulePromise = null;
-  wasmInitPromise = null;
+  wasmInitByModule = new WeakMap<ResvgWasmModule, Promise<void>>();
   cachedDefaultFontPromise = null;
 };
 
@@ -129,49 +132,50 @@ const getDefaultFontBuffers = async (
   return buffers.length > 0 ? buffers : undefined;
 };
 
-const initResvgModule = (
+const initResvgModuleOnce = (
   mod: ResvgWasmModule,
   wasmInput: unknown,
-): Promise<void> =>
-  mod.initWasm(wasmInput).catch((err) => {
+): Promise<void> => {
+  const existing = wasmInitByModule.get(mod);
+  if (existing) return existing;
+
+  const initPromise = mod.initWasm(wasmInput).catch((err) => {
     if (!String(err).toLowerCase().includes("already initialized")) {
+      wasmInitByModule.delete(mod);
       throw err;
     }
   });
 
+  wasmInitByModule.set(mod, initPromise);
+  return initPromise;
+};
+
 /**
- * Load and initialize `@resvg/resvg-wasm` once, caching both the module import
- * and the `initWasm` promise across calls.
+ * Load and initialize `@resvg/resvg-wasm` once per module instance, caching both
+ * the module import and per-module `initWasm` promise across concurrent calls.
  */
 export const initResvgWasm = async (
   options: ResvgWasmOptions = {},
 ): Promise<ResvgWasmModule> => {
-  if (options.resvg) {
-    if (!options.skipInit) {
-      await initResvgModule(options.resvg, options.wasm);
-    }
-    return options.resvg;
-  }
+  let mod: ResvgWasmModule;
 
-  if (!cachedModulePromise) {
-    const pkgName = "@resvg/resvg-wasm";
-    cachedModulePromise = import(
-      pkgName
-    ) as unknown as Promise<ResvgWasmModule>;
+  if (options.resvg) {
+    mod = options.resvg;
+  } else {
+    if (!cachedModulePromise) {
+      const pkgName = "@resvg/resvg-wasm";
+      cachedModulePromise = import(
+        pkgName
+      ) as unknown as Promise<ResvgWasmModule>;
+    }
+    mod = await cachedModulePromise;
   }
-  const mod = await cachedModulePromise;
 
   if (!options.skipInit) {
-    if (!wasmInitPromise) {
-      wasmInitPromise = initResvgModule(
-        mod,
-        options.wasm ?? DEFAULT_WASM_CDN_URL,
-      ).catch((err) => {
-        wasmInitPromise = null;
-        throw err;
-      });
-    }
-    await wasmInitPromise;
+    await initResvgModuleOnce(
+      mod,
+      options.wasm ?? (options.resvg ? undefined : DEFAULT_WASM_CDN_URL),
+    );
   }
 
   return mod;
@@ -186,23 +190,33 @@ export const svgToPngWasm = async (
   svg: string,
   options: ResvgWasmOptions = {},
 ): Promise<ResvgRenderResult> => {
+  const scale = options.scale ?? 1;
+  if (!Number.isFinite(scale) || scale <= 0) {
+    throw new RangeError(
+      `[svgToPngWasm] scale must be a finite positive number, received ${scale}`,
+    );
+  }
+
   const [mod, fontBuffers] = await Promise.all([
     initResvgWasm(options),
     getDefaultFontBuffers(options),
   ]);
 
-  const scale = options.scale ?? 1;
+  const { font: extraFont, ...restResvgOptions } = options.resvgOptions ?? {};
   const resvgOpts: Record<string, unknown> = {
     ...(scale !== 1 ? { fitTo: { mode: "zoom", value: scale } } : {}),
     ...(options.background ? { background: options.background } : {}),
+    ...restResvgOptions,
     font: {
       loadSystemFonts: options.loadSystemFonts ?? false,
       ...(options.defaultFontFamily
         ? { defaultFontFamily: options.defaultFontFamily }
         : {}),
       ...(fontBuffers ? { fontBuffers } : {}),
+      ...(typeof extraFont === "object" && extraFont !== null
+        ? (extraFont as Record<string, unknown>)
+        : {}),
     },
-    ...options.resvgOptions,
   };
 
   const instance = new mod.Resvg(svg, resvgOpts);
@@ -210,7 +224,8 @@ export const svgToPngWasm = async (
 
   try {
     rendered = instance.render();
-    const data = rendered.asPng();
+    // Copy out of WASM linear memory before freeing the rendered object
+    const data = new Uint8Array(rendered.asPng());
     const width = rendered.width ?? instance.width ?? 0;
     const height = rendered.height ?? instance.height ?? 0;
     return { data, width, height };

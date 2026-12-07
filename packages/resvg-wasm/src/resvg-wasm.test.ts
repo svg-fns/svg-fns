@@ -11,10 +11,10 @@ describe("@svg-fns/resvg-wasm", () => {
     resetResvgWasmCache();
   });
 
-  it("initializes injected WASM module and renders SVG to PNG", async () => {
+  it("initializes injected WASM module once per instance, copies PNG bytes, and merges font options", async () => {
     const freeRendered = vi.fn();
     const freeInstance = vi.fn();
-    const pngBytes = new Uint8Array([137, 80, 78, 71]);
+    const rawPng = new Uint8Array([137, 80, 78, 71]);
     const initWasm = vi.fn().mockResolvedValue(undefined);
     const ctorSpy = vi.fn();
 
@@ -24,10 +24,13 @@ describe("@svg-fns/resvg-wasm", () => {
       }
       render() {
         return {
-          asPng: () => pngBytes,
+          asPng: () => rawPng,
           width: 200,
           height: 100,
-          free: freeRendered,
+          free: () => {
+            rawPng.fill(0);
+            freeRendered();
+          },
         };
       }
       free() {
@@ -45,7 +48,13 @@ describe("@svg-fns/resvg-wasm", () => {
       scale: 2,
       background: "#ffffff",
       skipDefaultFont: true,
+      resvgOptions: {
+        font: { sansSerifFamily: "Inter" },
+      },
     });
+
+    // Second call with the same module reuses WeakMap init promise
+    await initResvgWasm({ resvg: mockMod });
 
     expect(initWasm).toHaveBeenCalledTimes(1);
     expect(ctorSpy).toHaveBeenCalledWith(
@@ -53,12 +62,23 @@ describe("@svg-fns/resvg-wasm", () => {
       expect.objectContaining({
         fitTo: { mode: "zoom", value: 2 },
         background: "#ffffff",
-        font: { loadSystemFonts: false },
+        font: { loadSystemFonts: false, sansSerifFamily: "Inter" },
       }),
     );
-    expect(res).toEqual({ data: pngBytes, width: 200, height: 100 });
+    // Returned bytes remain intact even after rendered.free() mutates underlying buffer
+    expect(res.data).toEqual(new Uint8Array([137, 80, 78, 71]));
+    expect(res.width).toBe(200);
+    expect(res.height).toBe(100);
     expect(freeRendered).toHaveBeenCalledTimes(1);
     expect(freeInstance).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects non-positive or non-finite scale values", async () => {
+    for (const badScale of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      await expect(svgToPngWasm("<svg/>", { scale: badScale })).rejects.toThrow(
+        RangeError,
+      );
+    }
   });
 
   it("skips initWasm when skipInit is true and ignores already-initialized errors", async () => {
