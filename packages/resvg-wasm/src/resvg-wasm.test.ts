@@ -124,4 +124,46 @@ describe("@svg-fns/resvg-wasm", () => {
     ).rejects.toThrow("Invalid SVG");
     expect(freeInstance).toHaveBeenCalledTimes(1);
   });
+
+  it("falls back to instance dimensions and forwards explicit fontBuffers and defaultFontFamily", async () => {
+    const ctorSpy = vi.fn();
+    class FallbackDimResvg {
+      width = 320;
+      height = 180;
+      constructor(svg: string, opts?: Record<string, unknown>) {
+        ctorSpy(svg, opts);
+      }
+      render() {
+        return { asPng: () => new Uint8Array([1, 2, 3]) };
+      }
+    }
+
+    const mod: ResvgWasmModule = {
+      initWasm: vi.fn().mockResolvedValue(undefined),
+      Resvg: FallbackDimResvg as unknown as ResvgWasmModule["Resvg"],
+    };
+    const customFont = new Uint8Array([0, 1, 0, 0]);
+    const res = await svgToPngWasm("<svg/>", {
+      resvg: mod,
+      fontBuffers: [customFont],
+      defaultFontFamily: "Roboto",
+      loadSystemFonts: true,
+    });
+
+    expect(res).toEqual({
+      data: new Uint8Array([1, 2, 3]),
+      width: 320,
+      height: 180,
+    });
+    expect(ctorSpy).toHaveBeenCalledWith(
+      "<svg/>",
+      expect.objectContaining({
+        font: {
+          loadSystemFonts: true,
+          defaultFontFamily: "Roboto",
+          fontBuffers: [customFont],
+        },
+      }),
+    );
+  });
 });
