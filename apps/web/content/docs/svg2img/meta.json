@@ -2,7 +2,7 @@
   "title": "@svg-fns/svg2img",
   "description": "Utility functions to convert SVGs into raster images, Base64, Blob, and Data URLs in browser and Node.js.",
   "tagLine": "Utility functions to convert SVGs into different formats (Base64, Blob, Data URI, raster images). Works in client and server with optimal performance.",
-  "lastModified": "2026-12-07T04:33:28.728Z",
+  "lastModified": "2026-12-07T06:28:23.308Z",
   "version": "0.3.0",
   "root": true,
   "icon": "Image",

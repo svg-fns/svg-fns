@@ -2,7 +2,7 @@
   "title": "@svg-fns/math",
   "description": "Core SVG math utilities: 2D affine transforms, geometry helpers, and path helpers for high-quality SVG manipulation.",
   "tagLine": "Core SVG math utilities: 2D affine transforms, geometry helpers, and path helpers for high-quality SVG manipulation.",
-  "lastModified": "2026-12-07T04:33:23.779Z",
+  "lastModified": "2026-12-07T06:28:19.076Z",
   "version": "0.0.0",
   "root": true,
   "icon": "FileCode",
