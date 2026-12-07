@@ -1,13 +1,7 @@
 {
-  // Formatting using Prettier by default for all languages
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-
-  // Ensure enough terminal history is preserved when running tests.
   "terminal.integrated.scrollback": 10000,
-
-  // Disable TypeScript surveys.
   "typescript.surveys.enabled": false,
-
   "editor.tabSize": 2,
   "editor.wordWrap": "on",
   "editor.formatOnSave": true,
@@ -26,5 +20,19 @@
   },
   "[javascript]": {
     "editor.defaultFormatter": "biomejs.biome"
-  }
+  },
+  "conventionalCommits.scopes": [
+    "@app/web",
+    "@svg-fns/convert",
+    "@svg-fns/info",
+    "@svg-fns/io",
+    "@svg-fns/layout",
+    "@svg-fns/math",
+    "@svg-fns/svg2img",
+    "@svg-fns/types",
+    "@svg-fns/utils",
+    "@tool/scripts",
+    "@tool/tsconfig",
+    "svg-fns"
+  ]
 }

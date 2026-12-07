@@ -42,10 +42,7 @@ export const parseSvgServer = async (
   const parser = new Parser();
   const doc = parser.parseFromString(svgString, "image/svg+xml");
   const svg = doc.documentElement;
-  if (
-    config.strict !== false &&
-    (!svg || svg.nodeName.toUpperCase() !== "SVG")
-  ) {
+  if (config.strict !== false && svg?.nodeName.toUpperCase() !== "SVG") {
     throw new Error("Invalid SVG: root element is not <svg>");
   }
   return svg as unknown as SVGSVGElement;
@@ -62,7 +59,7 @@ export const serializeSvgServer = async (
   // biome-ignore lint/style/noNonNullAssertion: error thrown on previous step
   const Serializer = config.xmlSerializer ?? XMLSerializerImpl!;
   const serializer = new Serializer();
-  return serializer.serializeToString(element as any);
+  return (serializer as XMLSerializer).serializeToString(element);
 };
 
 /**

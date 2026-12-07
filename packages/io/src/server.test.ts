@@ -5,7 +5,6 @@ import {
   loadSvg,
   parseSvg,
   parseSvgServer,
-  serializeSvg,
   serializeSvgServer,
 } from "./server";
 

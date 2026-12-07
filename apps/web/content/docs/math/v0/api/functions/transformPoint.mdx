@@ -1,0 +1,49 @@
+[**@svg-fns/math**](../index.mdx)
+
+***
+
+[@svg-fns/math](../index.mdx) / transformPoint
+
+# Function: transformPoint()
+
+> **transformPoint**(`point`, `transformString`): `Point`
+
+Defined in: [transform.ts:257](https://github.com/svg-fns/svg-fns/blob/main/packages/math/src/transform.ts#L257)
+
+Apply an SVG `transform` string to a point.
+Combines parsing and matrix application into a single call.
+
+## Parameters
+
+### point
+
+`Point`
+
+The point to transform in SVG user coordinates.
+
+### transformString
+
+`string`
+
+The SVG `transform` string (e.g., "translate(10,20) scale(2)").
+                       Supports `matrix`, `translate`, `scale`, `rotate`, `skewX`, `skewY`.
+
+## Returns
+
+`Point`
+
+The new, transformed point.
+
+## Example
+
+```ts
+const p = { x: 10, y: 5 };
+const t = "translate(5,10) rotate(45)";
+const newPoint = transformPoint(p, t);
+// newPoint is the transformed { x, y } after applying translation and rotation
+```
+
+## See
+
+ - [parseTransform](parseTransform.mdx) for parsing details.
+ - [applyMatrixToPoint](applyMatrixToPoint.mdx) for applying matrices.

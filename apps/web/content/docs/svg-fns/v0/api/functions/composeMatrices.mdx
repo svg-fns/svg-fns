@@ -1,0 +1,41 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / composeMatrices
+
+# Function: composeMatrices()
+
+> **composeMatrices**(...`matrices`): [`Matrix`](../type-aliases/Matrix.mdx)
+
+Defined in: [packages/math/src/transform.ts:112](https://github.com/svg-fns/svg-fns/blob/main/packages/math/src/transform.ts#L112)
+
+Composes multiple matrices into a single matrix.
+Composition is applied from **right to left**, meaning the last matrix in the
+list is applied to the point first.
+
+## Parameters
+
+### matrices
+
+...[`Matrix`](../type-aliases/Matrix.mdx)[]
+
+A list of matrices to compose.
+
+## Returns
+
+[`Matrix`](../type-aliases/Matrix.mdx)
+
+A single matrix representing the combined transformation.
+
+## Example
+
+```ts
+// This will first scale the point by 2, then translate it by (10, 0).
+const transform = composeMatrices(
+translationMatrix(10, 0),
+scaleMatrix(2)
+);
+const newPoint = applyMatrixToPoint({ x: 5, y: 5 }, transform);
+// newPoint is { x: 20, y: 10 }  ((5*2)+10, (5*2))
+```

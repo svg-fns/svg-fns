@@ -4,17 +4,31 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "env": ["VERCEL", "NO_DTS"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
-    "typecheck": {
-      "dependsOn": ["^build"]
+    "test": {
+      "outputs": ["coverage/**"]
     },
     "dev": {
+      "cache": false,
       "dependsOn": ["^build"],
       "persistent": true
     },
     "clean": {
       "cache": false
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "docs": {
+      "inputs": [
+        "packages/*/src/**",
+        "tooling/scripts/generate-api-docs.ts",
+        "typedoc.base.config.ts",
+        "tsconfig.docs.json"
+      ],
+      "outputs": ["apps/web/content/docs/api/**"]
     }
   }
 }

@@ -1,0 +1,12 @@
+{
+  "title": "@svg-fns/convert",
+  "description": "Utility functions to convert SVGs into different formats (Base64, Blob, Data URI, raster images). Works in client and server with optimal performance.",
+  "tagLine": "Utility functions to convert SVGs into different formats (Base64, Blob, Data URI, raster images). Works in client and server with optimal performance.",
+  "lastModified": "2026-12-07T01:59:04.595Z",
+  "version": "0.0.0",
+  "root": true,
+  "icon": "FileCode",
+  "pages": [
+    "v0"
+  ]
+}

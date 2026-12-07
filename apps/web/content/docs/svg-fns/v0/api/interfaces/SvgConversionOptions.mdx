@@ -1,0 +1,86 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / SvgConversionOptions
+
+# Interface: SvgConversionOptions
+
+Defined in: [packages/svg2img/src/types.ts:25](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L25)
+
+Options for SVG → image conversion.
+
+## Properties
+
+### background?
+
+> `optional` **background?**: `string`
+
+Defined in: [packages/svg2img/src/types.ts:42](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L42)
+
+Background color (e.g. `"#fff"`). Recommended for non-transparent formats like `jpeg`.
+
+***
+
+### fit?
+
+> `optional` **fit?**: [`Fit`](../type-aliases/Fit.mdx)
+
+Defined in: [packages/svg2img/src/types.ts:52](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L52)
+
+Resizing mode:
+- `"cover"`   → Fill box completely, crop overflow
+- `"contain"` → Fit inside box, may letterbox
+- `"fill"`    → Stretch to exact size, ignore aspect ratio
+- `"inside"`  → Like contain, but never upscale
+- `"outside"` → Like cover, but never downscale
+
+***
+
+### format?
+
+> `optional` **format?**: [`Format`](../type-aliases/Format.mdx)
+
+Defined in: [packages/svg2img/src/types.ts:27](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L27)
+
+Output format. Default: `"svg"`.
+
+***
+
+### height?
+
+> `optional` **height?**: `number`
+
+Defined in: [packages/svg2img/src/types.ts:36](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L36)
+
+Target height in px. Default: intrinsic SVG height.
+
+***
+
+### quality?
+
+> `optional` **quality?**: `number`
+
+Defined in: [packages/svg2img/src/types.ts:30](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L30)
+
+Quality factor (0–1). Applies only to lossy formats (`jpeg`/`webp`/`avif`). Default: `0.92`.
+
+***
+
+### scale?
+
+> `optional` **scale?**: `number`
+
+Defined in: [packages/svg2img/src/types.ts:39](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L39)
+
+Scale factor applied to width/height. Default: `1`.
+
+***
+
+### width?
+
+> `optional` **width?**: `number`
+
+Defined in: [packages/svg2img/src/types.ts:33](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L33)
+
+Target width in px. Default: intrinsic SVG width.

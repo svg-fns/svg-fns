@@ -1,0 +1,19 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / Format
+
+# Type Alias: Format
+
+> **Format** = `"png"` \| `"jpg"` \| `"jpeg"` \| `"webp"` \| `"avif"` \| `"svg"`
+
+Defined in: [packages/svg2img/src/types.ts:10](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L10)
+
+Supported output formats for SVG → image conversion.
+
+- **Raster**: `"png"`, `"jpeg"`, `"jpg"`, `"webp"`, `"avif"`
+- **Vector**: `"svg"` (fastest, no quality loss)
+
+⚠️ `"avif"` requires modern browsers or Node.js with AVIF support.
+Falls back to `"png"` if unsupported.

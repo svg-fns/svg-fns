@@ -1,0 +1,39 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / svgToBlob
+
+# Function: svgToBlob()
+
+> **svgToBlob**(`svg`, `opts?`): `Promise`\<[`SvgConversionResult`](../interfaces/SvgConversionResult.mdx)\>
+
+Defined in: [packages/svg2img/src/client.ts:18](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/client.ts#L18)
+
+Convert SVG → Blob in the browser.
+
+## Parameters
+
+### svg
+
+`string`
+
+The SVG markup string.
+
+### opts?
+
+[`Options`](../type-aliases/Options.mdx)
+
+Conversion options [Options](../type-aliases/Options.mdx).
+
+## Returns
+
+`Promise`\<[`SvgConversionResult`](../interfaces/SvgConversionResult.mdx)\>
+
+A promise resolving to [SvgConversionResult](../interfaces/SvgConversionResult.mdx). If format is `"svg"`, use `@svg-fns/info`, or `@svg-fns/geometry` to get SVG dimensions or to transform
+
+Notes:
+- Prefers `OffscreenCanvas` for better performance; falls back to `<canvas>` if unavailable.
+- If `format === "svg"` → returns the raw Blob; **width, height, scale are undefined**
+  (no rasterization performed). Options like `fit` and `scale` are ignored.
+- Ideal for client-side exports, downloads, and previews.

@@ -1,0 +1,37 @@
+[**@svg-fns/io**](../index.mdx)
+
+***
+
+[@svg-fns/io](../index.mdx) / parseSvg
+
+# Function: parseSvg()
+
+> **parseSvg**(`svgString`, `config?`): `SVGSVGElement`
+
+Defined in: [packages/io/src/client.ts:85](https://github.com/svg-fns/svg-fns/blob/main/packages/io/src/client.ts#L85)
+
+Parse an SVG string into an SVGSVGElement (client side).
+
+## Parameters
+
+### svgString
+
+`string`
+
+### config?
+
+[`IOConfig`](../interfaces/IOConfig.mdx) = `{}`
+
+## Returns
+
+`SVGSVGElement`
+
+## Remarks
+
+- Safe mode (default): uses DOMParser.
+- Unsafe mode: uses a temporary \<div\>. Faster, but requires sanitization
+  since malicious SVGs can contain scripts or handlers.
+
+## Throws
+
+Error if the root element is not \<svg\> (for `Safe` mode).

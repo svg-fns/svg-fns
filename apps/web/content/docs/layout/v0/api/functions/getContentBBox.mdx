@@ -1,0 +1,39 @@
+[**@svg-fns/layout**](../index.mdx)
+
+***
+
+[@svg-fns/layout](../index.mdx) / getContentBBox
+
+# Function: getContentBBox()
+
+> **getContentBBox**(`svg`, `clipToViewBox?`): `Rect`
+
+Defined in: [layout.ts:204](https://github.com/svg-fns/svg-fns/blob/main/packages/layout/src/layout.ts#L204)
+
+Compute a tight bounding box of SVG content.
+- Starts with root \<svg\> getBBox()
+- Optionally expands to children that extend beyond root
+
+## Parameters
+
+### svg
+
+`SVGSVGElement`
+
+The SVG element to compute content bounds for
+
+### clipToViewBox?
+
+`boolean` = `false`
+
+If true, only use root \<svg\> bbox
+
+## Returns
+
+`Rect`
+
+Rect bounding all visible graphics
+
+## See
+
+https://developer.mozilla.org/en-US/docs/Web/API/SVGGraphicsElement/getBBox

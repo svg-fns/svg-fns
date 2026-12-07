@@ -19,7 +19,6 @@
 ### Major Changes
 
 - c806140: ### 🆕 What's changing
-
   - Conversion functions (`svgToBlob`, `svgToBuffer`, `svgToDataUrl*`) now return a unified object: `SvgConversionResult`:
     - `blob?` → Client only
     - `buffer?` → Server only
@@ -35,7 +34,6 @@
   - Legacy code expecting raw `Blob | Buffer | string` must destructure the returned object.
 
   ### ⚠️ Breaking Changes
-
   - All function return types changed → migration required.
   - `svgToDataUrl*` no longer return string directly.
   - Width/height now auto-calculated if missing.

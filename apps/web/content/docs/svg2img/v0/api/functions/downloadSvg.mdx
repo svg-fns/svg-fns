@@ -1,0 +1,41 @@
+[**@svg-fns/svg2img**](../index.mdx)
+
+***
+
+[@svg-fns/svg2img](../index.mdx) / downloadSvg
+
+# Function: downloadSvg()
+
+> **downloadSvg**(`svg`, `filename?`, `opts?`): `Promise`\<[`SvgConversionResult`](../interfaces/SvgConversionResult.mdx)\>
+
+Defined in: [client.ts:247](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/client.ts#L247)
+
+Convert SVG → File Download (Browser).
+
+## Parameters
+
+### svg
+
+`string` \| `SVGSVGElement`
+
+The SVG markup string.
+
+### filename?
+
+`string`
+
+The output filename. Defaults to `"image"`.
+
+### opts?
+
+[`Options`](../type-aliases/Options.mdx)
+
+Conversion options [Options](../type-aliases/Options.mdx).
+
+## Returns
+
+`Promise`\<[`SvgConversionResult`](../interfaces/SvgConversionResult.mdx)\>
+
+A promise resolving to [SvgConversionResult](../interfaces/SvgConversionResult.mdx). If format is `"svg"`, use `@svg-fns/info`, or `@svg-fns/geometry` to get SVG dimensions or to transform
+
+Downloads the SVG or rasterized image to the user's device.

@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+
+import { findProjectRoot, resolveConfig, isCLI } from "@turboforge/cli-kit";
+import { 
+  {{camelCase fileName}}, 
+  DEFAULT_CONFIG, 
+  type {{pascalCase fileName}}Options 
+} from "./{{kebabCase fileName}}";
+import { writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export interface CliOptions extends {{pascalCase fileName}}Options {
+  help?: boolean;
+  init?: boolean;
+  config?: string;
+}
+
+export const parseArgs = (args: string[]): Partial<CliOptions> => {
+  const options: Partial<CliOptions> = {};
+
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+
+    switch (arg) {
+      case "--help":
+      case "-h":
+        options.help = true;
+        break;
+      case "--init":
+      case "-i":
+        options.init = true;
+        // Check if next arg is a filename (not starting with --)
+        if (args[i + 1] && !args[i + 1].startsWith("--")) {
+          options.config = args[++i];
+        }
+        break;
+      case "--config":
+      case "-c":
+        options.config = args[++i];
+        break;
+    }
+  }
+
+  return options;
+};
+
+export const showHelp = () => {
+  console.log(`
+Usage: cli [options]{{#if scope}}
+       {{kebabCase scope}} [options]{{/if}}{{#if hasCustomFileName}}
+       {{kebabCase fileName}} [options]{{/if}}
+
+Options:
+  -h, --help              Show this help message
+  -i, --init [file]       Create default config file (optionally specify filename)
+  -c, --config <file>     Use custom config file
+`);
+};
+
+export const main = async (args: string[] = process.argv.slice(2)) => {
+  const { help, init, config: configFile, ...cliArgs } = parseArgs(args);
+
+  if (help) {
+    showHelp();
+    return;
+  }
+
+  if (init) {
+    await writeFile(
+      resolve(await findProjectRoot(), configFile || "{{kebabCase configName}}.config.json"),
+      JSON.stringify(DEFAULT_CONFIG, null, 2),
+    );
+    console.log(
+      `Created default config file at ${configFile || "{{kebabCase configName}}.config.json"}`,
+    );
+    return;
+  }
+
+  const config = await resolveConfig<CliOptions>({
+    name: "{{kebabCase configName}}",
+    defaults: DEFAULT_CONFIG,
+    cliArgs,
+    configFile,
+  });
+
+  await {{camelCase fileName}}(config);
+};
+
+if (isCLI()) {
+  main().catch(console.error);
+}

@@ -1,0 +1,69 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / tightlyCropSvg
+
+# Function: tightlyCropSvg()
+
+> **tightlyCropSvg**(`svg`, `opts?`): `object`
+
+Defined in: [packages/layout/src/layout.ts:250](https://github.com/svg-fns/svg-fns/blob/main/packages/layout/src/layout.ts#L250)
+
+Tightly crop an SVG to content.
+
+## Parameters
+
+### svg
+
+`SVGSVGElement`
+
+SVG element
+
+### opts?
+
+Options (padding, mutate, preserveDimensions, round)
+
+#### clipToViewBox?
+
+`boolean`
+
+#### mutate?
+
+`boolean`
+
+#### padding?
+
+[`Padding`](../type-aliases/Padding.mdx)
+
+#### preserveDimensions?
+
+`boolean`
+
+#### round?
+
+`boolean`
+
+## Returns
+
+`object`
+
+where apply() applies crop
+
+### apply
+
+> **apply**: (`target?`) => `SVGSVGElement`
+
+#### Parameters
+
+##### target?
+
+`SVGSVGElement`
+
+#### Returns
+
+`SVGSVGElement`
+
+### box
+
+> **box**: [`Rect`](../type-aliases/Rect.mdx)

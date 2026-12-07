@@ -1,0 +1,40 @@
+[**@svg-fns/info**](../index.mdx)
+
+***
+
+[@svg-fns/info](../index.mdx) / getSvgDimensions
+
+# Function: getSvgDimensions()
+
+> **getSvgDimensions**(`svg`): `object`
+
+Defined in: [client.ts:33](https://github.com/svg-fns/svg-fns/blob/main/packages/info/src/client.ts#L33)
+
+Get the width and height of an SVG element.
+
+- Prefers explicit `width` / `height` attributes.
+- Falls back to `viewBox` if dimensions are missing.
+
+## Parameters
+
+### svg
+
+`SVGSVGElement`
+
+## Returns
+
+`object`
+
+### height
+
+> **height**: `number`
+
+### width
+
+> **width**: `number`
+
+## Example
+
+```ts
+const { width, height } = getSvgDimensions(svgElement);
+```

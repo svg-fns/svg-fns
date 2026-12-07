@@ -1,0 +1,31 @@
+[**@svg-fns/svg2img**](../index.mdx)
+
+***
+
+[@svg-fns/svg2img](../index.mdx) / svgToBlobWorkerLogic
+
+# Function: svgToBlobWorkerLogic()
+
+> **svgToBlobWorkerLogic**(`data`): `Promise`\<[`SvgConversionResult`](../interfaces/SvgConversionResult.mdx)\>
+
+Defined in: [client.ts:123](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/client.ts#L123)
+
+Core function to convert SVG to a rasterized Blob, intended EXCLUSIVELY for use
+inside a Web Worker thread.
+* It bypasses main-thread APIs (Image, document.createElement, URL.createObjectURL)
+in favor of high-performance worker APIs (OffscreenCanvas, createImageBitmap).
+*
+
+## Parameters
+
+### data
+
+`WorkerInput`
+
+An object containing the SVG markup and conversion options.
+
+## Returns
+
+`Promise`\<[`SvgConversionResult`](../interfaces/SvgConversionResult.mdx)\>
+
+A promise resolving to the SvgConversionResult containing the rasterized Blob.

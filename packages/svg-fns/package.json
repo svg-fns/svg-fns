@@ -1,0 +1,125 @@
+{
+  "name": "svg-fns",
+  "author": "Mayank Kumar Chaudhari (https://mayank-chaudhari.vercel.app)",
+  "private": false,
+  "version": "0.1.2",
+  "description": "Lightweight, tree-shakeable utilities for working with SVGs. Modular design inspired by date-fns — import only what you need.",
+  "license": "MPL-2.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/svg-fns/svg-fns",
+    "directory": "packages/svg-fns"
+  },
+  "bugs": "https://github.com/svg-fns/svg-fns/issues",
+  "homepage": "https://github.com/svg-fns/svg-fns/#readme",
+  "sideEffects": false,
+  "files": [
+    "dist/**"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.mjs",
+      "require": "./dist/*.js"
+    },
+    "./dist/*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.mjs",
+      "require": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.11",
+    "@xmldom/xmldom": "^0.9.12",
+    "esbuild-plugin-rdi": "^0.0.0",
+    "sharp": "^0.35.6",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@svg-fns/info": "workspace:^",
+    "@svg-fns/io": "workspace:^",
+    "@svg-fns/layout": "workspace:^",
+    "@svg-fns/math": "workspace:^",
+    "@svg-fns/svg2img": "workspace:^",
+    "@svg-fns/types": "workspace:^",
+    "@svg-fns/utils": "workspace:^"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/svg-fns"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/mayank1513"
+    }
+  ],
+  "keywords": [
+    "svg",
+    "svg utilities",
+    "svg functions",
+    "svg-fns",
+    "svg parser",
+    "svg convert",
+    "svg info",
+    "svg crop",
+    "svg dimensions",
+    "svg colors",
+    "svg to png",
+    "svg to base64",
+    "modular",
+    "tree-shakeable",
+    "browser",
+    "nodejs",
+    "frontend",
+    "graphics",
+    "vector graphics",
+    "Customizable",
+    "Cutting-edge",
+    "Compatibility",
+    "Frontend development",
+    "UI components",
+    "Progressive",
+    "Web development",
+    "Modern",
+    "Seamless integration",
+    "mayank1513"
+  ],
+  "peerDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@xmldom/xmldom": "^0.8.11",
+    "sharp": "^0.34.4"
+  },
+  "peerDependenciesMeta": {
+    "@resvg/resvg-js": {
+      "optional": true
+    },
+    "@xmldom/xmldom": {
+      "optional": true
+    },
+    "sharp": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

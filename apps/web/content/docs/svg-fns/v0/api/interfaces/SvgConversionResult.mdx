@@ -1,0 +1,81 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / SvgConversionResult
+
+# Interface: SvgConversionResult
+
+Defined in: [packages/svg2img/src/types.ts:61](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L61)
+
+Standardized result from all conversion functions.
+
+## Properties
+
+### blob?
+
+> `optional` **blob?**: `Blob`
+
+Defined in: [packages/svg2img/src/types.ts:63](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L63)
+
+Blob (Client only).
+
+***
+
+### buffer?
+
+> `optional` **buffer?**: `Buffer`\<`ArrayBufferLike`\>
+
+Defined in: [packages/svg2img/src/types.ts:65](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L65)
+
+Buffer (Server only).
+
+***
+
+### dataUrl?
+
+> `optional` **dataUrl?**: `string`
+
+Defined in: [packages/svg2img/src/types.ts:67](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L67)
+
+Base64 data URL (works in all envs).
+
+***
+
+### format
+
+> **format**: [`Format`](../type-aliases/Format.mdx)
+
+Defined in: [packages/svg2img/src/types.ts:73](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L73)
+
+Output format.
+
+***
+
+### height?
+
+> `optional` **height?**: `number`
+
+Defined in: [packages/svg2img/src/types.ts:71](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L71)
+
+Final height after resizing/scaling.
+
+***
+
+### scale?
+
+> `optional` **scale?**: `number`
+
+Defined in: [packages/svg2img/src/types.ts:75](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L75)
+
+Applied scale factor.
+
+***
+
+### width?
+
+> `optional` **width?**: `number`
+
+Defined in: [packages/svg2img/src/types.ts:69](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L69)
+
+Final width after resizing/scaling.

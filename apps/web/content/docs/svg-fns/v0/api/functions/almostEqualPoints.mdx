@@ -1,0 +1,40 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / almostEqualPoints
+
+# Function: almostEqualPoints()
+
+> **almostEqualPoints**(`a`, `b`, `tolerance?`): `boolean`
+
+Defined in: [packages/math/src/geometry.ts:103](https://github.com/svg-fns/svg-fns/blob/main/packages/math/src/geometry.ts#L103)
+
+Checks if two points are approximately equal on a per-axis basis.
+
+## Parameters
+
+### a
+
+[`Point`](../type-aliases/Point.mdx)
+
+The first point.
+
+### b
+
+[`Point`](../type-aliases/Point.mdx)
+
+The second point.
+
+### tolerance?
+
+`number` = `1e-9`
+
+The absolute tolerance for both x and y axes.
+See [almostEqualNumbers](almostEqualNumbers.mdx).
+
+## Returns
+
+`boolean`
+
+`true` if both axes are within tolerance.

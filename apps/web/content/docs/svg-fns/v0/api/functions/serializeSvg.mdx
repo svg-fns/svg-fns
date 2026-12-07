@@ -1,0 +1,33 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / serializeSvg
+
+# Function: serializeSvg()
+
+> **serializeSvg**(`element`, `config?`): `string`
+
+Defined in: [packages/io/src/client.ts:113](https://github.com/svg-fns/svg-fns/blob/main/packages/io/src/client.ts#L113)
+
+Serialize an SVGSVGElement back to string (browser, sync).
+
+## Parameters
+
+### element
+
+`SVGSVGElement`
+
+### config?
+
+[`IOConfig`](../interfaces/IOConfig.mdx) = `{}`
+
+## Returns
+
+`string`
+
+## Remarks
+
+Uses XMLSerializer instead of element.outerHTML to ensure
+consistent, standards-compliant output across browsers and Server.
+outerHTML is simpler but may drop namespaces or produce inconsistent markup.

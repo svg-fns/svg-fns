@@ -1,19 +1,20 @@
 packages:
-  - "examples/*"
-  - "packages/*"
-  - "lib"
-  - "scripts"
+  - apps/*
+  - packages/*
+  - tooling/*
+  - examples/*
+
 allowBuilds:
-  '@parcel/watcher': true
+  "@parcel/watcher": true
   esbuild: true
   sharp: true
-minimumReleaseAgeExclude:
-  - '@biomejs/biome@2.5.0'
-  - '@biomejs/cli-darwin-arm64@2.5.0'
-  - '@biomejs/cli-darwin-x64@2.5.0'
-  - '@biomejs/cli-linux-arm64-musl@2.5.0'
-  - '@biomejs/cli-linux-arm64@2.5.0'
-  - '@biomejs/cli-linux-x64-musl@2.5.0'
-  - '@biomejs/cli-linux-x64@2.5.0'
-  - '@biomejs/cli-win32-arm64@2.5.0'
-  - '@biomejs/cli-win32-x64@2.5.0'
+
+onlyBuiltDependencies:
+  - "@parcel/watcher"
+  - esbuild
+  - sharp
+
+overrides:
+  lodash@>=4.0.0 <=4.17.22: ">=4.17.23"
+  tmp@<=0.2.3: ">=0.2.4"
+  typescript: "^6.0.3"

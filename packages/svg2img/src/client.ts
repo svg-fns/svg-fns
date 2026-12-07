@@ -3,6 +3,52 @@ import type { Options, SvgConversionResult } from "./types";
 import { parseOptions } from "./utils";
 
 /**
+ * Draws an image or bitmap onto a 2D canvas context respecting the requested fit mode.
+ */
+const drawFittedImage = (
+  ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D,
+  image: HTMLImageElement | ImageBitmap,
+  w: number,
+  h: number,
+  fit: string | undefined,
+  hasExplicitSize: boolean,
+) => {
+  if (fit === "fill" || !hasExplicitSize) {
+    ctx.drawImage(image, 0, 0, w, h);
+    return;
+  }
+
+  const scaleX = w / image.width;
+  const scaleY = h / image.height;
+  let scaleFactor: number;
+
+  switch (fit) {
+    case "cover":
+      scaleFactor = Math.max(scaleX, scaleY);
+      break;
+    case "inside":
+      scaleFactor = Math.min(1, Math.min(scaleX, scaleY));
+      break;
+    case "outside":
+      scaleFactor = Math.max(1, Math.max(scaleX, scaleY));
+      break;
+    default:
+      scaleFactor = Math.min(scaleX, scaleY);
+      break;
+  }
+
+  const dx = (w - image.width * scaleFactor) / 2;
+  const dy = (h - image.height * scaleFactor) / 2;
+  ctx.drawImage(
+    image,
+    dx,
+    dy,
+    image.width * scaleFactor,
+    image.height * scaleFactor,
+  );
+};
+
+/**
  * Convert SVG → Blob in the browser.
  *
  * @param svg - The SVG markup string.
@@ -54,41 +100,7 @@ export const svgToBlob = async (
     ctx.fillRect(0, 0, w, h);
   }
 
-  if (fit === "fill" || !rest.width || !rest.height) {
-    ctx.drawImage(img, 0, 0, w, h);
-  } else {
-    const scaleX = w / img.width;
-    const scaleY = h / img.height;
-    let scaleFactor: number;
-
-    switch (fit) {
-      case "cover":
-        scaleFactor = Math.max(scaleX, scaleY);
-        break;
-      case "contain":
-        scaleFactor = Math.min(scaleX, scaleY);
-        break;
-      case "inside":
-        scaleFactor = Math.min(1, Math.min(scaleX, scaleY));
-        break;
-      case "outside":
-        scaleFactor = Math.max(1, Math.max(scaleX, scaleY));
-        break;
-      default:
-        scaleFactor = Math.min(scaleX, scaleY);
-        break;
-    }
-
-    const dx = (w - img.width * scaleFactor) / 2;
-    const dy = (h - img.height * scaleFactor) / 2;
-    ctx.drawImage(
-      img,
-      dx,
-      dy,
-      img.width * scaleFactor,
-      img.height * scaleFactor,
-    );
-  }
+  drawFittedImage(ctx, img, w, h, fit, Boolean(rest.width && rest.height));
 
   const mimeType = `image/${format === "jpg" ? "jpeg" : format}`;
   try {
@@ -158,45 +170,14 @@ export const svgToBlobWorkerLogic = async (
     ctx.fillRect(0, 0, w, h);
   }
 
-  const imgWidth = imgBitmap.width;
-  const imgHeight = imgBitmap.height;
-
-  if (fit === "fill" || !rest.width || !rest.height) {
-    // Simple fill/stretch
-    ctx.drawImage(imgBitmap, 0, 0, w, h);
-  } else {
-    const scaleX = w / imgWidth;
-    const scaleY = h / imgHeight;
-    let scaleFactor: number;
-
-    switch (fit) {
-      case "cover":
-        scaleFactor = Math.max(scaleX, scaleY);
-        break;
-      case "contain":
-        scaleFactor = Math.min(scaleX, scaleY);
-        break;
-      case "inside":
-        scaleFactor = Math.min(1, Math.min(scaleX, scaleY));
-        break;
-      case "outside":
-        scaleFactor = Math.max(1, Math.max(scaleX, scaleY));
-        break;
-      default:
-        scaleFactor = Math.min(scaleX, scaleY); // Defaults to 'contain' if undefined
-        break;
-    }
-
-    const dx = (w - imgWidth * scaleFactor) / 2;
-    const dy = (h - imgHeight * scaleFactor) / 2;
-    ctx.drawImage(
-      imgBitmap,
-      dx,
-      dy,
-      imgWidth * scaleFactor,
-      imgHeight * scaleFactor,
-    );
-  }
+  drawFittedImage(
+    ctx,
+    imgBitmap,
+    w,
+    h,
+    fit,
+    Boolean(rest.width && rest.height),
+  );
 
   const mimeType = `image/${format === "jpg" ? "jpeg" : format}`;
   try {

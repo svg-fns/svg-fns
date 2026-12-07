@@ -46,9 +46,9 @@ describe("@svg-fns/info", () => {
   });
 
   it("should ignore fill='none' and stroke='none'", () => {
-    const rect = svg.querySelector("rect")!;
-    rect.setAttribute("fill", "none");
-    rect.setAttribute("stroke", "none");
+    const rect = svg.querySelector("rect");
+    rect?.setAttribute("fill", "none");
+    rect?.setAttribute("stroke", "none");
     const { fills, strokes } = getSvgColors(svg);
     expect(fills).not.toContain("none");
     expect(strokes).not.toContain("none");

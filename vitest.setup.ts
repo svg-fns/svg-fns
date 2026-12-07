@@ -116,7 +116,7 @@ class MockURL {
       this.pathname = real.pathname;
     } else {
       this.href = url;
-      this.pathname = url.split("/").pop()!;
+      this.pathname = url.split("/").pop() || "";
     }
   }
 

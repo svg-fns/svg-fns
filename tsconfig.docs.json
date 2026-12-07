@@ -1,11 +1,4 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["./packages/**/src/**/*.*"],
-  "exclude": [
-    "**/*.test.*",
-    "dist",
-    "build",
-    "node_modules",
-    "./packages/shared/**"
-  ]
+  "include": ["packages/*/src/**/*"]
 }

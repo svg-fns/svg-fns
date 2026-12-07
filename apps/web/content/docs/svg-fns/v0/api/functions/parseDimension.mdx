@@ -1,0 +1,38 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / parseDimension
+
+# Function: parseDimension()
+
+> **parseDimension**(`v`, `context?`): `number` \| `null`
+
+Defined in: [packages/layout/src/layout.ts:70](https://github.com/svg-fns/svg-fns/blob/main/packages/layout/src/layout.ts#L70)
+
+Parse dimension string into pixels where possible.
+- Supports: unitless, px, vh, vw (requires `window`)
+- Supports: em, rem (requires optional `fontSize` context)
+- Throws on unsupported units or missing context
+
+## Parameters
+
+### v
+
+`string` \| `null`
+
+Attribute string
+
+### context?
+
+Optional: \{ fontSize?: number \} for em/rem
+
+#### fontSize?
+
+`number`
+
+## Returns
+
+`number` \| `null`
+
+number in px, or null if empty

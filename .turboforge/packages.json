@@ -1,0 +1,38 @@
+[
+  {
+    "name": "@svg-fns/convert",
+    "dir": "packages/convert"
+  },
+  {
+    "name": "@svg-fns/info",
+    "dir": "packages/info"
+  },
+  {
+    "name": "@svg-fns/io",
+    "dir": "packages/io"
+  },
+  {
+    "name": "@svg-fns/layout",
+    "dir": "packages/layout"
+  },
+  {
+    "name": "@svg-fns/math",
+    "dir": "packages/math"
+  },
+  {
+    "name": "@svg-fns/svg2img",
+    "dir": "packages/svg2img"
+  },
+  {
+    "name": "@svg-fns/types",
+    "dir": "packages/types"
+  },
+  {
+    "name": "@svg-fns/utils",
+    "dir": "packages/utils"
+  },
+  {
+    "name": "svg-fns",
+    "dir": "packages/svg-fns"
+  }
+]

@@ -1,0 +1,26 @@
+[**@svg-fns/math**](../index.mdx)
+
+***
+
+[@svg-fns/math](../index.mdx) / parseTransform
+
+# Function: parseTransform()
+
+> **parseTransform**(`transformStr?`): `Matrix`
+
+Defined in: [transform.ts:174](https://github.com/svg-fns/svg-fns/blob/main/packages/math/src/transform.ts#L174)
+
+Parses an SVG transform string into a single composed matrix.
+This function is robust against malformed input (e.g., non-numeric values).
+
+## Parameters
+
+### transformStr?
+
+`string` \| `null`
+
+## Returns
+
+`Matrix`
+
+The composed `Matrix`. Returns an identity matrix if the string is empty or invalid.

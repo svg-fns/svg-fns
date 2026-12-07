@@ -1,0 +1,38 @@
+[**@svg-fns/svg2img**](../index.mdx)
+
+***
+
+[@svg-fns/svg2img](../index.mdx) / svgToDataUrl
+
+# Function: svgToDataUrl()
+
+> **svgToDataUrl**(`svg`, `opts?`): `Promise`\<[`SvgConversionResult`](../interfaces/SvgConversionResult.mdx)\>
+
+Defined in: [client.ts:227](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/client.ts#L227)
+
+Convert SVG → Data URL (Browser).
+
+## Parameters
+
+### svg
+
+`string`
+
+The SVG markup string.
+
+### opts?
+
+[`Options`](../type-aliases/Options.mdx)
+
+Conversion options [Options](../type-aliases/Options.mdx).
+
+## Returns
+
+`Promise`\<[`SvgConversionResult`](../interfaces/SvgConversionResult.mdx)\>
+
+A promise resolving to [SvgConversionResult](../interfaces/SvgConversionResult.mdx). If format is `"svg"`, use `@svg-fns/info`, or `@svg-fns/geometry` to get SVG dimensions or to transform
+
+Encodes output as `data:image/...;base64,...` for direct embedding in:
+- `<img>` tags
+- CSS backgrounds
+- DOCX documents (via [mdast2docx](https://github.com/md2docx/mdast2docx))

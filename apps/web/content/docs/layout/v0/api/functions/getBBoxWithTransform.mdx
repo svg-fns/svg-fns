@@ -1,0 +1,46 @@
+[**@svg-fns/layout**](../index.mdx)
+
+***
+
+[@svg-fns/layout](../index.mdx) / getBBoxWithTransform
+
+# Function: getBBoxWithTransform()
+
+> **getBBoxWithTransform**(`el`): `Rect`
+
+Defined in: [layout.ts:164](https://github.com/svg-fns/svg-fns/blob/main/packages/layout/src/layout.ts#L164)
+
+Compute the bounding box of an SVG element with its current transform matrix applied.
+
+Unlike `element.getBBox()`, which ignores transforms (scale, rotate, translate),
+this function projects the element's local bounding box into the SVG's coordinate
+system by applying the element's `CTM` (current transformation matrix).
+
+## Parameters
+
+### el
+
+`SVGGraphicsElement`
+
+Any SVGGraphicsElement (e.g., \<path\>, \<text\>, \<rect\>, \<g\>, \<image\>, …)
+
+## Returns
+
+`Rect`
+
+The transformed bounding box as `{ x, y, width, height }`
+
+## Example
+
+```ts
+const svg = document.querySelector("svg")!;
+const text = svg.querySelector("text")!;
+const box = getBBoxWithTransform(text);
+console.log(box); // Correct bounds, accounting for transform="scale(.1)"
+```
+
+## Remarks
+
+- Throws if the element does not support `getBBox()`.
+- Returns the raw transformed box; if you need union across multiple elements,
+  compose with a `unionRects` utility.

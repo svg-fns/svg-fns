@@ -284,7 +284,10 @@ describe("Integration Tests", () => {
       const svgElement = document.createElement("svg");
       svgElement.outerHTML = COMPLEX_SVG;
 
-      const result = await downloadSvg(svgElement, "from-element.svg");
+      const result = await downloadSvg(
+        svgElement as unknown as SVGSVGElement,
+        "from-element.svg",
+      );
 
       expect(mockAnchor.download).toBe("from-element.svg");
       expect(result.format).toBe("svg");
