@@ -1,4 +1,9 @@
 {
   "title": "Version 1.0.1",
-  "description": "Simple and fast utilities to parse, serialize, and load SVG strings and elements. Optimized for both browser and Node.js environments."
+  "description": "Simple and fast utilities to parse, serialize, and load SVG strings and elements. Optimized for both browser and Node.js environments.",
+  "pages": [
+    "overview",
+    "getting-started",
+    "api"
+  ]
 }

@@ -1,0 +1,20 @@
+---
+title: Getting Started
+description: Quick start guide for the svg-fns umbrella package across browser and Node.js.
+---
+
+# `svg-fns`
+
+`svg-fns` re-exports all modular `@svg-fns/*` packages (`io`, `info`, `layout`, `math`, `svg2img`, `types`, `utils`) in one tree-shakeable entry point.
+
+## Installation
+
+```bash
+pnpm add svg-fns
+```
+
+## Browser vs. Server Entry Points
+
+- **`svg-fns`:** Universal & browser-ready utilities (`parseSvg`, `getSvgDimensions`, `tightlyCropSvg`, `svgToBlob`, `svgToDataUrl`).
+- **`svg-fns/server`:** Node.js entry point with `@xmldom/xmldom`, `@resvg/resvg-js`, and `sharp` support (`parseSvgServer`, `getSvgBBox`, `svgToBuffer`).
+- **`@svg-fns/resvg-wasm`:** Optional WASM rasterizer for Edge runtimes and Cloudflare Workers.

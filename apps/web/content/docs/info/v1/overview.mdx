@@ -59,7 +59,12 @@ yarn add @svg-fns/info
 ## 🚀 Usage
 
 ```ts
-import { getSvgDimensions, getSvgAspectRatio, getSvgBBox, getSvgColors } from "@svg-fns/info";
+import {
+  getSvgDimensions,
+  getSvgAspectRatio,
+  getSvgBBox,
+  getSvgColors,
+} from "@svg-fns/info";
 
 const svg = document.querySelector("svg")!;
 
@@ -99,7 +104,6 @@ console.log(getSvgDimensions(svgElement));
 
 - **Browser:** Uses native DOM APIs (`getBBox()`, `getComputedStyle`) → fast and accurate.
 - **Node.js:**
-
   - With [`@resvg/resvg-js`](https://github.com/yisibl/resvg-js) → accurate bounding boxes (Rust-based).
   - Without Resvg → fallback approximation by traversing child elements.
 

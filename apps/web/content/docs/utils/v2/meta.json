@@ -1,4 +1,9 @@
 {
   "title": "Version 2.0.0",
-  "description": "Shared low-level utility helpers for DOM, string parsing, numeric validation, and safe SVG runtime checks used internally across svg-fns packages."
+  "description": "Shared low-level utility helpers for DOM, string parsing, numeric validation, and safe SVG runtime checks used internally across svg-fns packages.",
+  "pages": [
+    "overview",
+    "getting-started",
+    "api"
+  ]
 }

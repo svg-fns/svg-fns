@@ -1,4 +1,9 @@
 {
-  "title": "Version 1.0.0",
-  "description": "Lightweight, tree-shakeable utilities to extract structured information (dimensions, aspect ratio, bounding boxes, colors) from SVG elements. Works in both browser and Node.js."
+  "title": "Version 1.0.1",
+  "description": "Lightweight, tree-shakeable utilities to extract structured information (dimensions, aspect ratio, bounding boxes, colors) from SVG elements. Works in both browser and Node.js.",
+  "pages": [
+    "overview",
+    "getting-started",
+    "api"
+  ]
 }

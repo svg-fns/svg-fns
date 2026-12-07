@@ -2,8 +2,8 @@
   "title": "@svg-fns/layout",
   "description": "Lightweight SVG layout utilities — viewBox parsing, scaling, cropping, and trimming for precise content-aware rendering.",
   "tagLine": "Lightweight SVG layout utilities — viewBox parsing, scaling, cropping, and trimming for precise content-aware rendering.",
-  "lastModified": "2026-12-07T01:59:16.282Z",
-  "version": "0.1.0",
+  "lastModified": "2026-12-07T04:33:21.983Z",
+  "version": "0.2.0",
   "root": true,
   "icon": "FileCode",
   "pages": [

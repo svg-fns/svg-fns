@@ -1,0 +1,12 @@
+{
+  "title": "@svg-fns/resvg-wasm",
+  "description": "Universal WASM-based SVG-to-PNG rasterizer powered by @resvg/resvg-wasm for browsers, Edge runtimes, and Node.js.",
+  "tagLine": "Universal WASM-based SVG-to-PNG rasterizer powered by @resvg/resvg-wasm. Works in browsers, Edge runtimes, Cloudflare Workers, and Node.js.",
+  "lastModified": "2026-12-07T04:33:25.360Z",
+  "version": "0.1.0",
+  "root": true,
+  "icon": "Cpu",
+  "pages": [
+    "v0"
+  ]
+}

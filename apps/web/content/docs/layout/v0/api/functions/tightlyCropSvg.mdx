@@ -8,7 +8,7 @@
 
 > **tightlyCropSvg**(`svg`, `opts?`): `object`
 
-Defined in: [layout.ts:250](https://github.com/svg-fns/svg-fns/blob/main/packages/layout/src/layout.ts#L250)
+Defined in: [layout.ts:305](https://github.com/svg-fns/svg-fns/blob/main/packages/layout/src/layout.ts#L305)
 
 Tightly crop an SVG to content.
 
@@ -22,7 +22,7 @@ SVG element
 
 ### opts?
 
-Options (padding, mutate, preserveDimensions, round)
+Options (padding, mutate, preserveDimensions, round, clipToViewBox, stripStyle)
 
 #### clipToViewBox?
 
@@ -44,11 +44,15 @@ Options (padding, mutate, preserveDimensions, round)
 
 `boolean`
 
+#### stripStyle?
+
+`boolean`
+
 ## Returns
 
 `object`
 
-where apply() applies crop
+`{ box, apply }` where `apply()` applies the crop
 
 ### apply
 

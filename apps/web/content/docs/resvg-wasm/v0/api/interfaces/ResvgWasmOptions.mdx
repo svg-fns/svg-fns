@@ -1,0 +1,137 @@
+[**@svg-fns/resvg-wasm**](../index.mdx)
+
+***
+
+[@svg-fns/resvg-wasm](../index.mdx) / ResvgWasmOptions
+
+# Interface: ResvgWasmOptions
+
+Defined in: [resvg-wasm.ts:26](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L26)
+
+Configuration options for [svgToPngWasm](../functions/svgToPngWasm.mdx) and [initResvgWasm](../functions/initResvgWasm.mdx).
+
+## Properties
+
+### background?
+
+> `optional` **background?**: `string`
+
+Defined in: [resvg-wasm.ts:49](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L49)
+
+Optional background color (e.g. `"#ffffff"`).
+
+***
+
+### defaultFontFamily?
+
+> `optional` **defaultFontFamily?**: `string`
+
+Defined in: [resvg-wasm.ts:69](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L69)
+
+Default font family fallback passed to `resvg`.
+
+***
+
+### fontBuffers?
+
+> `optional` **fontBuffers?**: `Uint8Array`\<`ArrayBufferLike`\>[]
+
+Defined in: [resvg-wasm.ts:54](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L54)
+
+Font file buffers (`.ttf` / `.otf`) made available inside WASM for SVG `<text>` elements.
+
+***
+
+### loadSystemFonts?
+
+> `optional` **loadSystemFonts?**: `boolean`
+
+Defined in: [resvg-wasm.ts:66](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L66)
+
+Whether `resvg` should attempt to load system fonts (Node.js only).
+
+#### Default
+
+```ts
+false
+```
+
+***
+
+### resvg?
+
+> `optional` **resvg?**: [`ResvgWasmModule`](ResvgWasmModule.mdx)
+
+Defined in: [resvg-wasm.ts:75](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L75)
+
+Optional injected `@resvg/resvg-wasm` module (useful for testing or custom WASM builds).
+
+***
+
+### resvgOptions?
+
+> `optional` **resvgOptions?**: `Record`\<`string`, `unknown`\>
+
+Defined in: [resvg-wasm.ts:72](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L72)
+
+Additional options forwarded to `new Resvg(svg, options)` (`font` is merged shallowly).
+
+***
+
+### scale?
+
+> `optional` **scale?**: `number`
+
+Defined in: [resvg-wasm.ts:44](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L44)
+
+Zoom scale factor applied when rasterizing (must be a finite positive number, e.g. `2` for 2x DPI).
+
+#### Default
+
+```ts
+1
+```
+
+***
+
+### skipDefaultFont?
+
+> `optional` **skipDefaultFont?**: `boolean`
+
+Defined in: [resvg-wasm.ts:60](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L60)
+
+Skip fetching the default CDN font when `fontBuffers` is omitted.
+
+#### Default
+
+```ts
+false
+```
+
+***
+
+### skipInit?
+
+> `optional` **skipInit?**: `boolean`
+
+Defined in: [resvg-wasm.ts:38](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L38)
+
+Skip calling `initWasm` automatically (use when the host app initializes `@resvg/resvg-wasm` itself).
+
+#### Default
+
+```ts
+false
+```
+
+***
+
+### wasm?
+
+> `optional` **wasm?**: `unknown`
+
+Defined in: [resvg-wasm.ts:32](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L32)
+
+Optional `.wasm` binary (`ArrayBuffer | Uint8Array`), `WebAssembly.Module`, `Response`, `URL`,
+or URL string passed to `initWasm(...)`. Note: `@resvg/resvg-wasm` can only be initialized
+once per runtime; subsequent calls reuse the existing initialization for that module instance.

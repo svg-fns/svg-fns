@@ -1,0 +1,26 @@
+[**@svg-fns/layout**](../index.mdx)
+
+***
+
+[@svg-fns/layout](../index.mdx) / ensureSvgPixelDimensions
+
+# Function: ensureSvgPixelDimensions()
+
+> **ensureSvgPixelDimensions**(`svg`): `string`
+
+Defined in: [layout.ts:249](https://github.com/svg-fns/svg-fns/blob/main/packages/layout/src/layout.ts#L249)
+
+Replace percentage or missing `width`/`height` attributes on a root `<svg>` tag
+with explicit pixel dimensions derived from its `viewBox`.
+
+Useful for diagrams (e.g. Mermaid Gantt) that emit `width="100%"` without pixel bounds.
+
+## Parameters
+
+### svg
+
+`string`
+
+## Returns
+
+`string`

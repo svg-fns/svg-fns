@@ -1,0 +1,8 @@
+{
+  "title": "Version 0.1.0",
+  "description": "Universal WASM-based SVG-to-PNG rasterizer powered by @resvg/resvg-wasm. Works in browsers, Edge runtimes, Cloudflare Workers, and Node.js.",
+  "pages": [
+    "overview",
+    "api"
+  ]
+}

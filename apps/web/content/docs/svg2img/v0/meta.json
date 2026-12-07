@@ -1,4 +1,9 @@
 {
-  "title": "Version 0.2.0",
-  "description": "Utility functions to convert SVGs into different formats (Base64, Blob, Data URI, raster images). Works in client and server with optimal performance."
+  "title": "Version 0.3.0",
+  "description": "Utility functions to convert SVGs into different formats (Base64, Blob, Data URI, raster images). Works in client and server with optimal performance.",
+  "pages": [
+    "overview",
+    "getting-started",
+    "api"
+  ]
 }

@@ -26,7 +26,7 @@ Background color (e.g. `"#fff"`). Recommended for non-transparent formats like `
 
 > `optional` **fit?**: [`Fit`](../type-aliases/Fit.mdx)
 
-Defined in: [packages/svg2img/src/types.ts:52](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L52)
+Defined in: [packages/svg2img/src/types.ts:71](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L71)
 
 Resizing mode:
 - `"cover"`   → Fill box completely, crop overflow
@@ -57,6 +57,22 @@ Target height in px. Default: intrinsic SVG height.
 
 ***
 
+### maxCanvasDim?
+
+> `optional` **maxCanvasDim?**: `number`
+
+Defined in: [packages/svg2img/src/types.ts:48](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L48)
+
+Maximum canvas width/height in pixels to prevent GPU/OffscreenCanvas allocation failures.
+
+#### Default
+
+```ts
+4096
+```
+
+***
+
 ### quality?
 
 > `optional` **quality?**: `number`
@@ -77,6 +93,23 @@ Scale factor applied to width/height. Default: `1`.
 
 ***
 
+### useWorker?
+
+> `optional` **useWorker?**: `boolean`
+
+Defined in: [packages/svg2img/src/types.ts:55](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L55)
+
+Attempt Web Worker (`OffscreenCanvas` + `createImageBitmap`) rasterization first in browsers,
+automatically falling back to main-thread `<canvas>` if unsupported.
+
+#### Default
+
+```ts
+false
+```
+
+***
+
 ### width?
 
 > `optional` **width?**: `number`
@@ -84,3 +117,19 @@ Scale factor applied to width/height. Default: `1`.
 Defined in: [packages/svg2img/src/types.ts:33](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L33)
 
 Target width in px. Default: intrinsic SVG width.
+
+***
+
+### workerTimeout?
+
+> `optional` **workerTimeout?**: `number`
+
+Defined in: [packages/svg2img/src/types.ts:61](https://github.com/svg-fns/svg-fns/blob/main/packages/svg2img/src/types.ts#L61)
+
+Timeout in milliseconds for Web Worker rasterization before falling back.
+
+#### Default
+
+```ts
+15000
+```

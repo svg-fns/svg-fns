@@ -79,6 +79,14 @@ console.log(vb); // { x, y, width, height }
 
 Get the `viewBox` of an `<svg>` as `{ x, y, width, height }`.
 
+### `ensureSvgPixelDimensions(svg: string): string`
+
+Replace percentage or missing `width`/`height` attributes on `<svg>` with explicit pixel dimensions from its `viewBox`.
+
+### `measureSvgFontScale(svg: SVGSVGElement, targetFontPx: number): number`
+
+Measure median `<text>` / `foreignObject` font size and return a clamped downscale factor (`0.55..1`).
+
 ### `setViewBox(svg: SVGSVGElement, box: Rect): void`
 
 Update the `viewBox`.

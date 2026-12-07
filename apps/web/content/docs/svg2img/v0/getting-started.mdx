@@ -1,0 +1,30 @@
+---
+title: Getting Started
+description: Rasterize SVGs to PNG, JPEG, WebP, AVIF, Blob, Data URL, or Buffer.
+---
+
+# `@svg-fns/svg2img`
+
+`@svg-fns/svg2img` converts SVG markup into raster images or downloadable files in browsers (`<canvas>` / `OffscreenCanvas` Web Worker) and Node.js (`sharp`).
+
+## Installation
+
+```bash
+pnpm add @svg-fns/svg2img
+```
+
+## Worker-First Browser Rasterization
+
+```ts
+import { svgToBlob, svgToDataUrl } from "@svg-fns/svg2img";
+
+const { blob, width, height } = await svgToBlob(svgMarkup, {
+  format: "png",
+  scale: 2,
+  useWorker: true,
+  maxCanvasDim: 4096,
+  workerTimeout: 15_000,
+});
+```
+
+When `useWorker: true` is set, `@svg-fns/svg2img` attempts `OffscreenCanvas` + `createImageBitmap` inside an inline Web Worker and falls back automatically to main-thread `<canvas>` if unsupported or timed out.

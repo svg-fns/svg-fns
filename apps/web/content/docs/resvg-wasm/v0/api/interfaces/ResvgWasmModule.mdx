@@ -1,0 +1,100 @@
+[**@svg-fns/resvg-wasm**](../index.mdx)
+
+***
+
+[@svg-fns/resvg-wasm](../index.mdx) / ResvgWasmModule
+
+# Interface: ResvgWasmModule
+
+Defined in: [resvg-wasm.ts:5](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L5)
+
+Minimal structural interface for `@resvg/resvg-wasm` so custom or mocked
+WASM instances can be injected without hard-bundling the `.wasm` binary.
+
+## Properties
+
+### initWasm
+
+> **initWasm**: (`moduleOrUrl?`) => `Promise`\<`void`\>
+
+Defined in: [resvg-wasm.ts:6](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L6)
+
+#### Parameters
+
+##### moduleOrUrl?
+
+`unknown`
+
+#### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### Resvg
+
+> **Resvg**: new (`svg`, `options?`) => `object`
+
+Defined in: [resvg-wasm.ts:7](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L7)
+
+#### Parameters
+
+##### svg
+
+`string`
+
+##### options?
+
+`Record`\<`string`, `unknown`\>
+
+#### Returns
+
+`object`
+
+##### free?
+
+> `optional` **free?**: () => `void`
+
+###### Returns
+
+`void`
+
+##### height?
+
+> `optional` **height?**: `number`
+
+##### render
+
+> **render**: () => `object`
+
+###### Returns
+
+`object`
+
+###### asPng
+
+> **asPng**: () => `Uint8Array`
+
+###### Returns
+
+`Uint8Array`
+
+###### free?
+
+> `optional` **free?**: () => `void`
+
+###### Returns
+
+`void`
+
+###### height?
+
+> `optional` **height?**: `number`
+
+###### width?
+
+> `optional` **width?**: `number`
+
+##### width?
+
+> `optional` **width?**: `number`

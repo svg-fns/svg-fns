@@ -2,8 +2,8 @@
   "title": "@svg-fns/info",
   "description": "Lightweight, tree-shakeable utilities to extract structured information (dimensions, aspect ratio, bounding boxes, colors) from SVG elements. Works in both browser and Node.js.",
   "tagLine": "Lightweight, tree-shakeable utilities to extract structured information (dimensions, aspect ratio, bounding boxes, colors) from SVG elements. Works in both browser and Node.js.",
-  "lastModified": "2026-12-07T01:59:07.343Z",
-  "version": "1.0.0",
+  "lastModified": "2026-12-07T04:33:18.543Z",
+  "version": "1.0.1",
   "root": true,
   "icon": "FileCode",
   "pages": [

@@ -1,0 +1,33 @@
+---
+title: Getting Started
+description: Crop, normalize, scale, and position SVGs with @svg-fns/layout.
+---
+
+# `@svg-fns/layout`
+
+`@svg-fns/layout` provides `viewBox` manipulation, tight content cropping, percentage-to-pixel normalization, and font-scale measurement.
+
+## Installation
+
+```bash
+pnpm add @svg-fns/layout
+```
+
+## Common Workflows
+
+```ts
+import {
+  ensureSvgPixelDimensions,
+  measureSvgFontScale,
+  tightlyCropSvg,
+} from "@svg-fns/layout";
+
+// Normalize percentage width/height from viewBox before rasterizing
+const normalized = ensureSvgPixelDimensions(
+  '<svg viewBox="0 0 800 400" width="100%" height="100%"><rect/></svg>',
+);
+
+// Tightly crop an SVG element and strip inline styles to avoid letterboxing
+const { box } = tightlyCropSvg(svgEl, { padding: 4, stripStyle: true });
+const fontScale = measureSvgFontScale(svgEl, 12.6);
+```

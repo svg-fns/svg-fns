@@ -1,0 +1,24 @@
+[**@svg-fns/resvg-wasm**](../index.mdx)
+
+***
+
+[@svg-fns/resvg-wasm](../index.mdx) / initResvgWasm
+
+# Function: initResvgWasm()
+
+> **initResvgWasm**(`options?`): `Promise`\<[`ResvgWasmModule`](../interfaces/ResvgWasmModule.mdx)\>
+
+Defined in: [resvg-wasm.ts:157](https://github.com/svg-fns/svg-fns/blob/main/packages/resvg-wasm/src/resvg-wasm.ts#L157)
+
+Load and initialize `@resvg/resvg-wasm` once per module instance, caching both
+the module import and per-module `initWasm` promise across concurrent calls.
+
+## Parameters
+
+### options?
+
+[`ResvgWasmOptions`](../interfaces/ResvgWasmOptions.mdx) = `{}`
+
+## Returns
+
+`Promise`\<[`ResvgWasmModule`](../interfaces/ResvgWasmModule.mdx)\>

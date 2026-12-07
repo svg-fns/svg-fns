@@ -1,0 +1,24 @@
+---
+title: Getting Started
+description: 2D geometry, affine transform matrices, and SVG arc path helpers.
+---
+
+# `@svg-fns/math`
+
+`@svg-fns/math` provides pure-TypeScript 2D geometry, affine transformation matrices, and SVG arc/coordinate helpers.
+
+## Installation
+
+```bash
+pnpm add @svg-fns/math
+```
+
+## Usage
+
+```ts
+import { arcPath, polarToCartesian, rotationMatrix, transformPoint } from "@svg-fns/math";
+
+const pt = polarToCartesian(50, 50, 40, 90);
+const d = arcPath(50, 50, 40, 0, 180);
+const rotated = transformPoint(pt, rotationMatrix(45, 50, 50));
+```

@@ -1,4 +1,9 @@
 {
-  "title": "Version 0.1.0",
-  "description": "Lightweight SVG layout utilities — viewBox parsing, scaling, cropping, and trimming for precise content-aware rendering."
+  "title": "Version 0.2.0",
+  "description": "Lightweight SVG layout utilities — viewBox parsing, scaling, cropping, and trimming for precise content-aware rendering.",
+  "pages": [
+    "overview",
+    "getting-started",
+    "api"
+  ]
 }
