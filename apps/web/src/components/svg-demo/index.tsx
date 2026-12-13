@@ -41,7 +41,11 @@ export const SvgDemo = () => {
   const inspection = useMemo<SvgInspection | null>(() => {
     if (typeof window === "undefined") return null;
     try {
-      const el = parseSvg(svgCode);
+      const el = parseSvg(svgCode, {
+        removeScripts: true,
+        removeEventHandlers: true,
+        removeForeignObject: true,
+      });
       return {
         dims: getSvgDimensions(el),
         ratio: getSvgAspectRatio(el),
@@ -83,17 +87,31 @@ export const SvgDemo = () => {
 
   const handleTightlyCrop = () => {
     try {
-      const svgEl = parseSvg(svgCode);
-      const host = document.createElement("div");
-      host.style.cssText =
-        "position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:-9999px;";
-      host.appendChild(svgEl);
-      document.body.appendChild(host);
+      const svgEl = parseSvg(svgCode, {
+        removeScripts: true,
+        removeEventHandlers: true,
+        removeForeignObject: true,
+      });
+      const iframe = document.createElement("iframe");
+      iframe.setAttribute("sandbox", "allow-same-origin");
+      iframe.style.cssText =
+        "position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:-9999px;width:0;height:0;border:0;";
+      document.body.appendChild(iframe);
       try {
-        tightlyCropSvg(svgEl, { padding: 8, stripStyle: true, round: true });
-        setSvgCode(serializeSvg(svgEl));
+        const targetDoc = iframe.contentDocument;
+        if (!targetDoc?.body) {
+          throw new Error("Unable to create isolated SVG measurement host");
+        }
+        const mountedSvg = targetDoc.importNode(svgEl, true);
+        targetDoc.body.appendChild(mountedSvg);
+        tightlyCropSvg(mountedSvg, {
+          padding: 8,
+          stripStyle: true,
+          round: true,
+        });
+        setSvgCode(serializeSvg(mountedSvg));
       } finally {
-        host.remove();
+        iframe.remove();
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to crop SVG");
