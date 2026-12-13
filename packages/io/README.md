@@ -25,12 +25,12 @@ Feather-light **I/O utilities for working with SVGs** in **browser** and **Node.
 
 ## TL;DR 🚀
 
-| Feature                           | Browser | Node.js                     | Notes                                             |
-| --------------------------------- | ------- | --------------------------- | ------------------------------------------------- |
-| Parse SVG string → `SVGElement`   | ✅ sync | ✅ async (`@xmldom/xmldom`) | Safe / unsafe modes                               |
-| Serialize `SVGElement` → string   | ✅ sync | ✅ async                    | Standards-compliant (`XMLSerializer`)             |
-| Load from string, URL, File, Blob | ✅      | ✅ string + URL             | Unified API across envs                           |
-| Unsafe fast parsing               | ✅      | ❌                          | Only for trusted inputs, risk arises on DOM mount |
+| Feature                           | Browser | Node.js                     | Notes                                      |
+| --------------------------------- | ------- | --------------------------- | ------------------------------------------ |
+| Parse SVG string → `SVGElement`   | ✅ sync | ✅ async (`@xmldom/xmldom`) | `DOMParser` + built-in sanitization        |
+| Serialize `SVGElement` → string   | ✅ sync | ✅ async                    | Standards-compliant (`XMLSerializer`)      |
+| Load from string, URL, File, Blob | ✅      | ✅ string + URL             | Unified API across envs                    |
+| Permissive `<svg>` lookup         | ✅      | ❌                          | `unsafe: true` searches for nested `<svg>` |
 
 ---
 
@@ -50,10 +50,10 @@ Feather-light **I/O utilities for working with SVGs** in **browser** and **Node.
 <details>
 <summary>Parsing</summary>
 
-- `parseSvgBrowser(svgString, config?)` – sync, safe (DOMParser) or unsafe (innerHTML).
-- `unsafeParseSvg(svgString, config)` – fast, only for trusted inputs.
-- `parseSvgNode(svgString, config?)` – async Node.js parser.
-- `parseSvg(svgString, config?)` – universal wrapper.
+- `parseSvg(svgString, config?)` – sync in browser (`DOMParser` + sanitization), async in Node.js.
+- `unsafeParseSvg(svgString, config)` – permissive `<svg>` lookup via `DOMParser` with sanitization.
+- `sanitizeSvgElement(svg, config?)` – strips scripts, event handlers, dangerous URIs, and optional `<foreignObject>`.
+- `parseSvgServer(svgString, config?)` – async Node.js parser.
 
 </details>
 
@@ -99,7 +99,7 @@ const svgFromUrl = await loadSvg("https://example.com/icon.svg");
 | Feature                   | Browser | Node.js                                |
 | ------------------------- | ------- | -------------------------------------- |
 | DOMParser / XMLSerializer | ✅      | ❌ (needs @xmldom/xmldom, lazy-loaded) |
-| innerHTML fast parsing    | ✅      | ❌                                     |
+| Built-in sanitization     | ✅      | ❌ (raw XML DOM)                       |
 | File / Blob               | ✅      | ❌ natively                            |
 | URL fetch                 | ✅      | ✅ (node-fetch / global fetch)         |
 
@@ -107,9 +107,9 @@ const svgFromUrl = await loadSvg("https://example.com/icon.svg");
 
 ## Security Notes
 
-- **Unsafe mode**: parsing itself does **not** execute scripts.
-- Risk arises only when the parsed SVG is **attached to the DOM**.
-- Always sanitize untrusted SVGs before mounting in unsafe mode.
+- Client-side `parseSvg` and `unsafeParseSvg` use `DOMParser` with `"image/svg+xml"` (never `innerHTML`) and sanitize parsed SVGs by default via `sanitizeSvgElement`.
+- Default sanitization removes `<script>`, `<iframe>`, `<object>`, `<embed>`, `<applet>`, `<base>`, `<meta>`, `on*` event handler attributes, `javascript:` / `vbscript:` / `data:text/html` URIs, and SMIL `<set>` / `<animate*>` elements targeting `href`, `xlink:href`, or `on*`.
+- Pass `removeForeignObject: true` when mounting untrusted SVGs into the live DOM to also strip `<foreignObject>` elements.
 
 ---
 
@@ -129,15 +129,15 @@ npm install @svg-fns/io
 
 ## Configuration (`IOConfig`)
 
-| Option                | Type                 | Default | Description                                   |
-| --------------------- | -------------------- | ------- | --------------------------------------------- |
-| `unsafe`              | boolean              | false   | Browser only: use innerHTML parsing for speed |
-| `removeScripts`       | boolean              | true    | Strip `<script>` elements in unsafe mode      |
-| `removeEventHandlers` | boolean              | true    | Strip `on*` attributes in unsafe mode         |
-| `removeForeignObject` | boolean              | false   | Remove `<foreignObject>` elements             |
-| `strict`              | boolean              | true    | Validate root element is `<svg>`              |
-| `domParser`           | typeof DOMParser     | auto    | Custom parser                                 |
-| `xmlSerializer`       | typeof XMLSerializer | auto    | Custom serializer                             |
+| Option                | Type                 | Default | Description                                                          |
+| --------------------- | -------------------- | ------- | -------------------------------------------------------------------- |
+| `unsafe`              | boolean              | false   | Browser only: use permissive `<svg>` lookup                          |
+| `removeScripts`       | boolean              | true    | Strip `<script>`, dangerous tags, and `javascript:`/`vbscript:` URIs |
+| `removeEventHandlers` | boolean              | true    | Strip `on*` event handler attributes                                 |
+| `removeForeignObject` | boolean              | false   | Remove `<foreignObject>` elements                                    |
+| `strict`              | boolean              | true    | Validate root element is `<svg>`                                     |
+| `domParser`           | typeof DOMParser     | auto    | Custom parser                                                        |
+| `xmlSerializer`       | typeof XMLSerializer | auto    | Custom serializer                                                    |
 
 ---
 
