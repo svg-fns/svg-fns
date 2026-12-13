@@ -1,5 +1,11 @@
 # @svg-fns/svg2img
 
+## 0.3.1
+
+### Patch Changes
+
+- [`d4ea2b4`](https://github.com/svg-fns/svg-fns/commit/d4ea2b4b540fe2ea6392fc331f8ec7c40d670858) Thanks [@mayank1513](https://github.com/mayank1513)! - - `@svg-fns/svg2img`: Retry `blob:` SVG `SecurityError`s with a `data:image/svg+xml` URL in `svgToBlob`, rethrow `SecurityError` immediately in `encodeCanvasWithFallback` without misleading format-fallback warnings, and document tainted-canvas caveats in README.
+
 ## 0.3.0
 
 ### Minor Changes
