@@ -1,9 +1,60 @@
-import { docs } from "fumadocs-mdx:collections/server";
+import { existsSync, readFileSync } from "node:fs";
 import { readdir } from "node:fs/promises";
+import { sep } from "node:path";
 import { createLimiter } from "@turboforge/cli-kit";
 import { type InferPageType, loader } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
+import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
+import { defineDocs } from "fumadocs-mdx/macro";
+import { z } from "zod";
 import { defaultPkgDir } from "@/meta.json";
+
+export const docs = defineDocs({
+  dir: "content/docs",
+  docs: {
+    async: false,
+    schema: (ctx) => {
+      const { path } = ctx;
+      const normalizedPath = path.replaceAll("\\", "/");
+
+      return z
+        .object({})
+        .loose()
+        .transform((data) => {
+          const jsonPath = (
+            normalizedPath.includes("/api/")
+              ? path.replace(/[\\/]api[\\/]/, `${sep}.meta${sep}`)
+              : path
+          ).replace(/\.mdx?$/, ".json");
+
+          if (existsSync(jsonPath)) {
+            const content = readFileSync(jsonPath, "utf-8");
+            const metadata = JSON.parse(content);
+
+            return {
+              ...data,
+              ...metadata,
+            };
+          }
+
+          return data;
+        })
+        .pipe(
+          pageSchema.extend({
+            editURL: z.string().optional(),
+            commitHash: z.string().optional(),
+            lastModified: z.iso.date().optional().or(z.string().optional()),
+          }),
+        );
+    },
+    postprocess: {
+      includeProcessedMarkdown: true,
+    },
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
 
 const limiter = createLimiter(10);
 
