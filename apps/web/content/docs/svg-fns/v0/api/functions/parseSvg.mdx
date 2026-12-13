@@ -8,7 +8,7 @@
 
 > **parseSvg**(`svgString`, `config?`): `SVGSVGElement`
 
-Defined in: [packages/io/src/client.ts:85](https://github.com/svg-fns/svg-fns/blob/main/packages/io/src/client.ts#L85)
+Defined in: [packages/io/src/client.ts:158](https://github.com/svg-fns/svg-fns/blob/main/packages/io/src/client.ts#L158)
 
 Parse an SVG string into an SVGSVGElement (client side).
 
@@ -28,10 +28,9 @@ Parse an SVG string into an SVGSVGElement (client side).
 
 ## Remarks
 
-- Safe mode (default): uses DOMParser.
-- Unsafe mode: uses a temporary \<div\>. Faster, but requires sanitization
-  since malicious SVGs can contain scripts or handlers.
+Uses `DOMParser` with `"image/svg+xml"` and sanitizes scripts and event handlers
+by default.
 
 ## Throws
 
-Error if the root element is not \<svg\> (for `Safe` mode).
+Error if the root element is not \<svg\> (for `strict` mode).

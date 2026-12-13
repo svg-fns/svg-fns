@@ -1,0 +1,28 @@
+[**svg-fns**](../index.mdx)
+
+***
+
+[svg-fns](../index.mdx) / sanitizeSvgElement
+
+# Function: sanitizeSvgElement()
+
+> **sanitizeSvgElement**(`svg`, `config?`): `void`
+
+Defined in: [packages/io/src/client.ts:80](https://github.com/svg-fns/svg-fns/blob/main/packages/io/src/client.ts#L80)
+
+Sanitizes an `SVGSVGElement` in place by removing scripts, event handlers,
+dangerous URI schemes, and optionally `foreignObject` elements.
+
+## Parameters
+
+### svg
+
+`Element`
+
+### config?
+
+`Pick`\<[`IOConfig`](../interfaces/IOConfig.mdx), `"removeScripts"` \| `"removeEventHandlers"` \| `"removeForeignObject"`\> = `{}`
+
+## Returns
+
+`void`

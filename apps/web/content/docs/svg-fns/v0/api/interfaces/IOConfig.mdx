@@ -34,7 +34,7 @@ Optional custom DOMParser implementation
 
 Defined in: [packages/io/src/types.ts:11](https://github.com/svg-fns/svg-fns/blob/main/packages/io/src/types.ts#L11)
 
-Strip `on*` event handler attributes (default: true in unsafe mode)
+Strip `on*` event handler attributes (default: true)
 
 ***
 
@@ -54,7 +54,7 @@ Remove \<foreignObject\> elements (default: false)
 
 Defined in: [packages/io/src/types.ts:9](https://github.com/svg-fns/svg-fns/blob/main/packages/io/src/types.ts#L9)
 
-Remove \<script\> elements (default: true in unsafe mode)
+Remove \<script\> and dangerous embedded elements (default: true)
 
 ***
 
@@ -74,7 +74,7 @@ Enforce root \<svg\> validation (default: true)
 
 Defined in: [packages/io/src/types.ts:7](https://github.com/svg-fns/svg-fns/blob/main/packages/io/src/types.ts#L7)
 
-Browser only: use innerHTML for speed (default: false, safe DOMParser used)
+Browser only: use permissive \<svg\> lookup (default: false)
 
 ***
 
