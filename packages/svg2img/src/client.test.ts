@@ -210,4 +210,60 @@ describe("svgToDataUrl", () => {
       globalThis.createImageBitmap = origCreateImageBitmap;
     }
   });
+
+  it("retries with data URL when blob URL triggers SecurityError on toBlob", async () => {
+    const origToBlob = HTMLCanvasElement.prototype.toBlob;
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    let calls = 0;
+    HTMLCanvasElement.prototype.toBlob = function (cb, type, quality) {
+      calls++;
+      if (calls === 1) {
+        const err = new Error(
+          "Failed to execute 'toBlob' on 'HTMLCanvasElement': tainted canvas may not be exported",
+        );
+        err.name = "SecurityError";
+        throw err;
+      }
+      return origToBlob.call(this, cb, type, quality);
+    };
+
+    try {
+      const res = await svgToBlob(SAMPLE_SVG, {
+        format: "png",
+        useWorker: false,
+      });
+      expect(res.blob).toBeInstanceOf(Blob);
+      expect(calls).toBe(2);
+      expect(warnSpy).not.toHaveBeenCalled();
+    } finally {
+      HTMLCanvasElement.prototype.toBlob = origToBlob;
+      warnSpy.mockRestore();
+    }
+  });
+
+  it("throws descriptive SecurityError when tainted canvas persists on data URL", async () => {
+    const origToBlob = HTMLCanvasElement.prototype.toBlob;
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    HTMLCanvasElement.prototype.toBlob = () => {
+      const err = new Error(
+        "Failed to execute 'toBlob' on 'HTMLCanvasElement': tainted canvas may not be exported",
+      );
+      err.name = "SecurityError";
+      throw err;
+    };
+
+    try {
+      const err = await svgToBlob(SAMPLE_SVG, {
+        format: "webp",
+        useWorker: false,
+      }).catch((e: unknown) => e);
+      expect(err).toBeInstanceOf(Error);
+      expect((err as Error).name).toBe("SecurityError");
+      expect((err as Error).message).toContain("@svg-fns/resvg-wasm");
+      expect(warnSpy).not.toHaveBeenCalled();
+    } finally {
+      HTMLCanvasElement.prototype.toBlob = origToBlob;
+      warnSpy.mockRestore();
+    }
+  });
 });

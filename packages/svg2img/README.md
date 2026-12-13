@@ -152,6 +152,18 @@ interface SvgConversionOptions {
 
 ---
 
+## ⚠️ Browser Caveats (`SecurityError` / Tainted Canvas)
+
+When `useWorker` is enabled, `svgToBlob` attempts `OffscreenCanvas` + `createImageBitmap` in an inline Web Worker first and falls back to a main-thread `<canvas>` if unsupported or blocked by CSP.
+
+On the main-thread `<canvas>` path, `HTMLCanvasElement.toBlob()` throws `SecurityError: tainted canvas may not be exported` if the SVG contains:
+- **`<foreignObject>` elements** (Safari/WebKit taints `<canvas>` whenever `<foreignObject>` is present).
+- **External references** (`<image href="https://...">`, `<use href="...">`, CSS `url(...)`, or `@import`).
+
+`svgToBlob` automatically retries a `blob:` URL `SecurityError` once using a `data:image/svg+xml;charset=utf-8,...` URL. If tainting persists, it rethrows a `SecurityError` immediately (without misleading format-fallback warnings). For SVGs that require `<foreignObject>` or external assets, use `@svg-fns/resvg-wasm` or inline/remove those elements.
+
+---
+
 ## 🤝 Contributing
 
 We welcome issues & PRs!

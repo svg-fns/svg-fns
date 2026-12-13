@@ -91,6 +91,30 @@ const drawFittedImage = (
   );
 };
 
+/**
+ * Returns true if an error is a canvas-tainting `SecurityError`.
+ */
+const isSecurityError = (err: unknown): boolean =>
+  err instanceof Error &&
+  (err.name === "SecurityError" ||
+    /tainted canvas|security\s*error/i.test(err.message));
+
+/**
+ * Wraps a canvas-tainting error with actionable guidance for SVG rasterization.
+ */
+const createTaintedSvgError = (cause: unknown): Error => {
+  const err = new Error(
+    "Canvas tainted while rasterizing SVG (likely due to <foreignObject> or external <image>/url() references). Use @svg-fns/resvg-wasm or inline/remove external and <foreignObject> content.",
+    { cause },
+  );
+  err.name = "SecurityError";
+  return err;
+};
+
+/**
+ * Encodes a canvas to the requested image format, falling back to PNG when the format is unsupported.
+ * Security errors and PNG failures are rethrown immediately.
+ */
 const encodeCanvasWithFallback = async (
   toBlob: (mimeType: string) => Promise<Blob>,
   format: Format,
@@ -107,7 +131,10 @@ const encodeCanvasWithFallback = async (
         ? "png"
         : format;
     return { blob, width: w, height: h, format: actualFormat, scale };
-  } catch {
+  } catch (err) {
+    if (isSecurityError(err) || format === "png") {
+      throw err;
+    }
     console.warn(
       `[${logPrefix}] Format "${format}" unsupported. Falling back to PNG.`,
     );
@@ -190,6 +217,9 @@ const pendingWorkerReqs = new Map<
   }
 >();
 
+/**
+ * Revokes the cached inline Worker Blob URL if one is still active.
+ */
 const revokeWorkerBlobUrl = () => {
   if (workerBlobUrl) {
     URL.revokeObjectURL(workerBlobUrl);
@@ -197,6 +227,9 @@ const revokeWorkerBlobUrl = () => {
   }
 };
 
+/**
+ * Terminates the inline SVG Worker and rejects all in-flight requests with `reason`.
+ */
 const resetWorker = (reason: string) => {
   revokeWorkerBlobUrl();
   for (const [, entry] of pendingWorkerReqs) {
@@ -208,6 +241,9 @@ const resetWorker = (reason: string) => {
   workerInstance = null;
 };
 
+/**
+ * Lazily creates and returns a reusable inline Web Worker for `OffscreenCanvas` SVG rasterization.
+ */
 const getSvgWorker = (): Worker | null => {
   if (workerUnavailable) return null;
   if (workerInstance) return workerInstance;
@@ -258,6 +294,9 @@ const getSvgWorker = (): Worker | null => {
   }
 };
 
+/**
+ * Rasterizes an SVG string off the main thread using the inline `OffscreenCanvas` Web Worker.
+ */
 const rasterizeWithInlineWorker = (
   svg: string,
   opts?: Options,
@@ -351,50 +390,69 @@ export const svgToBlob = async (
     }
   }
 
-  const img = new Image();
-  const imgUrl = URL.createObjectURL(svgBlob);
-  try {
+  /**
+   * Loads an SVG URL into an `Image`, draws it onto a `<canvas>`, and encodes the raster blob.
+   */
+  const rasterizeFromUrl = async (imgUrl: string): Promise<SvgConversionResult> => {
+    const img = new Image();
     img.src = imgUrl;
     await new Promise<void>((res, rej) => {
       img.onload = () => res();
       img.onerror = rej;
     });
+
+    const { width, height } = resolveDimensions(rest, img);
+
+    const { w, h } = clampCanvasDimensions(
+      width * scale,
+      height * scale,
+      rest.maxCanvasDim,
+    );
+
+    const canvas = Object.assign(document.createElement("canvas"), {
+      width: w,
+      height: h,
+    });
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) throw new Error("[svgToBlob] Canvas context not available");
+
+    if (background) {
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    drawFittedImage(ctx, img, w, h, fit, Boolean(rest.width && rest.height));
+
+    return encodeCanvasWithFallback(
+      (mimeType) => canvasToBlob(canvas, mimeType, quality),
+      format,
+      w,
+      h,
+      scale,
+      "svgToBlob",
+    );
+  };
+
+  const imgUrl = URL.createObjectURL(svgBlob);
+  try {
+    return await rasterizeFromUrl(imgUrl);
+  } catch (err) {
+    if (!isSecurityError(err)) throw err;
+    // Some WebKit/browser builds taint canvas for blob: SVG URLs; retry once with a data: URL
+    try {
+      return await rasterizeFromUrl(
+        `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
+      );
+    } catch (retryErr) {
+      throw isSecurityError(retryErr)
+        ? createTaintedSvgError(retryErr)
+        : retryErr;
+    }
   } finally {
     URL.revokeObjectURL(imgUrl);
   }
-
-  const { width, height } = resolveDimensions(rest, img);
-
-  const { w, h } = clampCanvasDimensions(
-    width * scale,
-    height * scale,
-    rest.maxCanvasDim,
-  );
-
-  const canvas = Object.assign(document.createElement("canvas"), {
-    width: w,
-    height: h,
-  });
-
-  const ctx = canvas.getContext("2d");
-
-  if (!ctx) throw new Error("[svgToBlob] Canvas context not available");
-
-  if (background) {
-    ctx.fillStyle = background;
-    ctx.fillRect(0, 0, w, h);
-  }
-
-  drawFittedImage(ctx, img, w, h, fit, Boolean(rest.width && rest.height));
-
-  return encodeCanvasWithFallback(
-    (mimeType) => canvasToBlob(canvas, mimeType, quality),
-    format,
-    w,
-    h,
-    scale,
-    "svgToBlob",
-  );
 };
 
 /**
