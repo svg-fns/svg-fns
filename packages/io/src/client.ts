@@ -8,9 +8,7 @@ import type { IOConfig } from "./types";
  * 📐 Principles
  *  - No dependencies (uses @xmldom/xmldom only if needed in server, lazy-loaded).
  *  - Works in both Client + server.
- *  - Client: sync API; optional `unsafe` mode uses innerHTML for speed.
- *      ⚠️ Security note: In unsafe mode, script execution is only a risk
- *         once the parsed element is attached to the DOM.
+ *  - Client: sync API using `DOMParser` + `XMLSerializer` with built-in sanitization.
  *  - Node: async API; loads @xmldom/xmldom at runtime.
  *  - Dev-friendly errors on invalid input.
  */
@@ -18,23 +16,73 @@ import type { IOConfig } from "./types";
 let DOMParserImpl: typeof DOMParser | undefined;
 let XMLSerializerImpl: typeof XMLSerializer | undefined;
 
+const DANGEROUS_SVG_TAGS = new Set([
+  "script",
+  "iframe",
+  "object",
+  "embed",
+  "applet",
+  "base",
+  "meta",
+]);
+
+const URI_ATTRS = new Set([
+  "href",
+  "xlink:href",
+  "src",
+  "action",
+  "formaction",
+  "data",
+  "poster",
+]);
+
+const isDangerousUri = (value: string): boolean => {
+  // Strip ASCII control characters and whitespace before checking scheme
+  let normalized = "";
+  for (let i = 0; i < value.length; i++) {
+    if (value.charCodeAt(i) > 0x20) {
+      normalized += value[i];
+    }
+  }
+  const lower = normalized.toLowerCase();
+  return (
+    lower.startsWith("javascript:") ||
+    lower.startsWith("vbscript:") ||
+    lower.startsWith("data:text/html")
+  );
+};
+
+const stripDangerousAttrs = (
+  el: Element,
+  removeScripts: boolean,
+  removeEventHandlers: boolean,
+) => {
+  for (const attr of [...el.attributes]) {
+    const name = attr.name.toLowerCase();
+    if (removeEventHandlers && name.startsWith("on")) {
+      el.removeAttribute(attr.name);
+      continue;
+    }
+    if (
+      removeScripts &&
+      (URI_ATTRS.has(name) || attr.localName?.toLowerCase() === "href") &&
+      isDangerousUri(attr.value)
+    ) {
+      el.removeAttribute(attr.name);
+    }
+  }
+};
+
 /**
- * Parses an SVG string into an `SVGSVGElement` using an *unsafe* but faster DOM method.
- *
- * @remarks
- * - Parsing itself does **not** execute scripts or handlers, since the element
- *   is never mounted to the live DOM during this step.
- * - ⚠️ Security risk arises if the returned element is later attached to the DOM:
- *   embedded scripts, event handlers, or external references could execute.
- * - Implementation detail: uses a temporary `<div>` to convert raw SVG markup.
- * - Recommended only for trusted or pre-sanitized SVG sources.
+ * Sanitizes an `SVGSVGElement` in place by removing scripts, event handlers,
+ * dangerous URI schemes, and optionally `foreignObject` elements.
  */
-export const unsafeParseSvg = (
-  svgString: string,
+export const sanitizeSvgElement = (
+  svg: Element,
   config: Pick<
     IOConfig,
     "removeScripts" | "removeEventHandlers" | "removeForeignObject"
-  >,
+  > = {},
 ) => {
   const {
     removeScripts = true,
@@ -42,45 +90,70 @@ export const unsafeParseSvg = (
     removeForeignObject = false,
   } = config;
 
-  const div = document.createElement("div");
-  div.innerHTML = svgString.trim();
-  const svg = div.getElementsByTagName("svg")[0];
+  stripDangerousAttrs(svg, removeScripts, removeEventHandlers);
+
+  for (const el of [...svg.querySelectorAll("*")]) {
+    const tag = el.localName.toLowerCase();
+    if (removeScripts && DANGEROUS_SVG_TAGS.has(tag)) {
+      el.remove();
+      continue;
+    }
+    if (removeForeignObject && tag === "foreignobject") {
+      el.remove();
+      continue;
+    }
+    if (removeScripts && (tag === "set" || tag.startsWith("animate"))) {
+      const targetAttr = el.getAttribute("attributeName")?.trim().toLowerCase();
+      if (
+        targetAttr === "href" ||
+        targetAttr === "xlink:href" ||
+        targetAttr?.startsWith("on")
+      ) {
+        el.remove();
+        continue;
+      }
+    }
+    stripDangerousAttrs(el, removeScripts, removeEventHandlers);
+  }
+};
+
+/**
+ * Parses an SVG string into an `SVGSVGElement` using `DOMParser` with permissive
+ * `<svg>` lookup and sanitization.
+ */
+export const unsafeParseSvg = (
+  svgString: string,
+  config: Pick<
+    IOConfig,
+    | "domParser"
+    | "removeScripts"
+    | "removeEventHandlers"
+    | "removeForeignObject"
+  >,
+) => {
+  const Parser = config.domParser ?? DOMParserImpl ?? window.DOMParser;
+  const parser = new Parser();
+  const doc = parser.parseFromString(svgString.trim(), "image/svg+xml");
+  const svg =
+    doc.documentElement?.nodeName.toUpperCase() === "SVG"
+      ? doc.documentElement
+      : doc.getElementsByTagName("svg")[0];
   if (!svg) {
     throw new Error("Invalid SVG: root element is not <svg>");
   }
 
-  if (removeScripts) {
-    svg.querySelectorAll("script").forEach((el) => {
-      el.remove();
-    });
-  }
-  if (removeEventHandlers) {
-    svg.querySelectorAll("*").forEach((el) => {
-      [...el.attributes].forEach((attr) => {
-        if (attr.name.startsWith("on")) {
-          el.removeAttribute(attr.name);
-        }
-      });
-    });
-  }
-  if (removeForeignObject) {
-    svg.querySelectorAll("foreignObject").forEach((el) => {
-      el.remove();
-    });
-  }
-
-  return svg as SVGSVGElement;
+  sanitizeSvgElement(svg, config);
+  return svg as unknown as SVGSVGElement;
 };
 
 /**
  * Parse an SVG string into an SVGSVGElement (client side).
  *
  * @remarks
- * - Safe mode (default): uses DOMParser.
- * - Unsafe mode: uses a temporary <div>. Faster, but requires sanitization
- *   since malicious SVGs can contain scripts or handlers.
+ * Uses `DOMParser` with `"image/svg+xml"` and sanitizes scripts and event handlers
+ * by default.
  *
- * @throws Error if the root element is not <svg> (for `Safe` mode).
+ * @throws Error if the root element is not <svg> (for `strict` mode).
  */
 export const parseSvg = (
   svgString: string,
@@ -98,6 +171,9 @@ export const parseSvg = (
   const svg = doc.documentElement;
   if (strict && svg?.nodeName.toUpperCase() !== "SVG") {
     throw new Error("Invalid SVG: root element is not <svg>");
+  }
+  if (svg) {
+    sanitizeSvgElement(svg, config);
   }
   return svg as unknown as SVGSVGElement;
 };

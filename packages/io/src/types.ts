@@ -3,11 +3,11 @@ export interface IOConfig {
   domParser?: typeof DOMParser;
   /** Optional custom XMLSerializer implementation */
   xmlSerializer?: typeof XMLSerializer;
-  /** Browser only: use innerHTML for speed (default: false, safe DOMParser used) */
+  /** Browser only: use permissive <svg> lookup (default: false) */
   unsafe?: boolean;
-  /** Remove <script> elements (default: true in unsafe mode) */
+  /** Remove <script> and dangerous embedded elements (default: true) */
   removeScripts?: boolean;
-  /** Strip `on*` event handler attributes (default: true in unsafe mode) */
+  /** Strip `on*` event handler attributes (default: true) */
   removeEventHandlers?: boolean;
   /** Remove <foreignObject> elements (default: false) */
   removeForeignObject?: boolean;
