@@ -1,5 +1,11 @@
 # @svg-fns/io
 
+## 1.0.2
+
+### Patch Changes
+
+- [`45a9bdb`](https://github.com/svg-fns/svg-fns/commit/45a9bdb186dac6642550cea79f827c7b7991a48b) Thanks [@mayank1513](https://github.com/mayank1513)! - Replace `innerHTML` parsing in `unsafeParseSvg` with `DOMParser` and sanitize parsed SVGs by default in `parseSvg` and `unsafeParseSvg` via `sanitizeSvgElement` (stripping scripts, dangerous embedded elements, `on*` event handlers, dangerous URI schemes, and SMIL `href`/`on*` animations).
+
 ## 1.0.1
 
 ### Patch Changes
